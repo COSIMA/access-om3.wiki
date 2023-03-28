@@ -1,0 +1,1 @@
+We have [adopted the NUOPC driver from CESM](https://github.com/COSIMA/access-om3/discussions/13). 
