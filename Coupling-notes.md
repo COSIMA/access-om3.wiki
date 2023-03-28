@@ -4,7 +4,7 @@ We couple the model components using the [CMEPS mediator](https://escomp.github.
 - [CMEPS docs](https://escomp.github.io/CMEPS/versions/master/html/index.html)
 - [NUOPC and ESMF docs](https://earthsystemmodeling.org/doc/)
 
-## Coupled configurations:
+## Coupled configurations
 - MOM6-CICE6-WW3 configuration: https://github.com/COSIMA/MOM6-CICE6-WW3
 - MOM6-CICE6 configuration: https://github.com/COSIMA/MOM6-CICE6
 - CICE6-WW3 configuration: https://github.com/COSIMA/CICE6-WW3
