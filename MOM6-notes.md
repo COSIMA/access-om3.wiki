@@ -1,4 +1,4 @@
-## MOM6 documentation etc
+## MOM6 info, docs, etc
 - [MOM6 homepage](https://www.gfdl.noaa.gov/mom-ocean-model/)
 - [MOM6 wiki](https://github.com/NOAA-GFDL/MOM6-examples/wiki)
 - [MOM6 documentation](https://mom6.readthedocs.io/en/main/)
