@@ -1,1 +1,0 @@
-ACCESS-OM3 couples the MOM6 ocean model, CICE6 sea ice model and WaveWatch 3 surface wave model.
