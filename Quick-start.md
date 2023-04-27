@@ -26,7 +26,7 @@ conda activate my_env
 ```
 every time you log in.
 
-The executable requires some custom modules, so do this (or the equivalent if you built your own executable) - more details [here](https://github.com/payu-org/payu/issues/337) every time you log in:
+The executable requires some custom modules, so do this (or the equivalent if you built your own executable) every time you log in (more details [here](https://github.com/payu-org/payu/issues/337)):
 ```
 module use /g/data/v45/aek156/spack/share/spack/modules/linux-rocky8-cascadelake
 ```
