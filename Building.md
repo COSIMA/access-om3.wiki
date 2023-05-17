@@ -1,6 +1,6 @@
 # Building
 
-Currently requires membership of the `ik11` project - apply at https://my.nci.org.au/mancini/project/access if needed.
+Currently requires membership of the `ik11` project - apply at https://my.nci.org.au/mancini/project/ik11 if needed.
 
 Then simply do
 ```
