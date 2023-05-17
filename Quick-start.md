@@ -1,8 +1,12 @@
 ## Download sources and build `access-om3` executable (optional)
 
-Follow the steps in the [README](https://github.com/COSIMA/access-om3#readme) if you want to build access-om3 yourself.
+Follow the steps in the [README](https://github.com/COSIMA/access-om3#readme).
 
-Otherwise you can use the precompiled executable
+### Build `access-om3` executable (optional)
+
+See https://github.com/COSIMA/access-om3/wiki/Building if you want to build access-om3 yourself.
+
+Otherwise you can use the precompiled executable **TODO: update**
 `/g/data/v45/aek156/access-om3-build/access-om3/bin/access-om3-a47478d`
 which requires membership of the `v45` project - apply at https://my.nci.org.au/mancini/project/v45 if needed.
 
