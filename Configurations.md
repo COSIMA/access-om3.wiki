@@ -1,6 +1,8 @@
 ## CMEPS-coupled configurations
 
-These were built from https://github.com/ACCESS-NRI/CESM - see [here](https://forum.access-hive.org.au/t/cesm-configurations-on-gadi-using-cime/115)
+These were built from https://github.com/ACCESS-NRI/CESM - see [here](https://forum.access-hive.org.au/t/cesm-configurations-on-gadi-using-cime/115). They currently require membership of the `tm70` project **TODO: check!** - apply at https://my.nci.org.au/mancini/project/tm70 if needed.
+They currently use different executables but will eventually be updated to use exes built from this repo, e.g. as in this branch: https://github.com/COSIMA/MOM6-CICE6-WW3/tree/accessom3_exe
+
 - MOM6-CICE6-WW3 configuration: https://github.com/COSIMA/MOM6-CICE6-WW3
 - MOM6-CICE6 configuration: https://github.com/COSIMA/MOM6-CICE6
 - CICE6-WW3 configuration: https://github.com/COSIMA/CICE6-WW3
