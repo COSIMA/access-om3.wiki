@@ -32,7 +32,7 @@ every time you log in.
 
 The executable requires some custom modules, so do this every time you log in (more details [here](https://github.com/payu-org/payu/issues/337)):
 ```
-module use /g/data/ik11/spack/0.19.0/share/modules/linux-rocky8-cascadelake
+module use /g/data/ik11/spack/modules
 ```
 
 ## Running
