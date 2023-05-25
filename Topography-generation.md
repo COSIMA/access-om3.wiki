@@ -60,3 +60,5 @@ topogtools check_nonadvective -i topog_new_fillfraction_deseas_mindepth_fixnonad
 cp topog_new_fillfraction_deseas_mindepth_fixnonadvective.nc topog.nc
 topogtools mask -i topog.nc -o ocean_mask.nc
 ```
+
+A more detailed description of the syntax of each command can be found [here](https://github.com/COSIMA/domain-tools/blob/master/README.md#topogtools-russ-fortran-tools).
