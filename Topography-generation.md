@@ -4,7 +4,7 @@ The supported ACCESS-OM3 configurations use a topography based on the [GEBCO2022
 
 # domain-tools
 
-The workflow describe bellow uses different tools that perform specific tasks, like removing seas or generating the land/sea mask. One can find these tools and the instructions to install them here: https://github.com/COSIMA/domain-tools.
+The workflow describe below uses different tools that perform specific tasks, like removing seas or generating the land/sea mask. One can find these tools and the instructions to install them here: https://github.com/COSIMA/domain-tools.
 
 # General workflow
 
