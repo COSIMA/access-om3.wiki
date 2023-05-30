@@ -6,7 +6,7 @@ Then simply do
 ```
 ./build.sh
 ```
-and you'll get a shiny new executable `bin/access-om3-<hash>`, which is labelled by the git hash of the access-om3 repository, with `-modified` appended if there were untracked files or uncommitted changes.
+and you'll get a shiny new executable `bin/access-om3-<hash>`, which is labelled by the git hash of the access-om3 repository so you can identify the sources that it was built with. If the executable name also has a `-modified` suffix, this indicates that there were untracked files or uncommitted changes. If this happens it's a good idea to commit the changes and re-build so the executable sources are identifiable from the name of the executable.
 
 ### TODO
 We also want to coordinate with these plans https://github.com/ACCESS-NRI/model_builder
