@@ -1,5 +1,3 @@
-# Building
-
 If you don't want to use a precompiled executable from `/g/data/ik11/inputs/access-om3/bin/`, you can build it yourself.
 Building access-om3 requires membership of the `ik11` project - apply at https://my.nci.org.au/mancini/project/ik11 if needed.
 
