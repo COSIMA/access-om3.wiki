@@ -41,3 +41,10 @@ Now you're ready to run:
 ```
 payu run
 ```
+
+## Where to set parameters
+
+- run length: `restart_n`, `restart_option`, `stop_n` and `stop_option` in the `CLOCK_attributes` section of `nuopc.runconfig`
+- coupling timesteps: set in `nuopc.runseq` and also in the `CLOCK_attributes` section of `nuopc.runconfig` **TODO: check!**
+- component timesteps: **TODO**
+- walltime limit: `walltime` in `config.yaml`
