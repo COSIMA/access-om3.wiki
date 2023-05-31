@@ -12,26 +12,30 @@ which requires membership of the `ik11` project - apply at https://my.nci.org.au
 
 ## Setting up a configuration
 
-There's a test configuration in the `accessom3_exe` branch of the `MOM6-CICE6-WW3` repo:
-https://github.com/COSIMA/MOM6-CICE6-WW3/tree/accessom3_exe
+There's a test configuration in the `accessom3_exe` branch of the `MOM6-CICE6` repo:
+https://github.com/COSIMA/MOM6-CICE6/tree/accessom3_exe
 
 Clone and switch to the `accessom3_exe` branch:
 ```
-git clone https://github.com/COSIMA/MOM6-CICE6-WW3.git
-cd COSIMA/MOM6-CICE6-WW3
+git clone https://github.com/COSIMA/MOM6-CICE6.git
+cd COSIMA/MOM6-CICE6
 git checkout accessom3_exe
 ```
 
 If you've compiled your own executable you'll need to edit `exe` in `config.yaml` to point to it.
 
-Until [this PR is merged](https://github.com/payu-org/payu/pull/333) you need to [jump through some hoops](https://github.com/COSIMA/access-om3/issues/15#issuecomment-1463219077) to enable a customised `payu` that can run the model. Once that's been set up, you need to do 
+Running ACCESS-OM3 requires the latest `payu`. Until this is [put into the standard conda environment](https://github.com/payu-org/payu/issues/331#issuecomment-1567833177) you'll need to create a custom conda environment with the latest `payu`:
+create a `~/.condarc` file as described [here](http://climate-cms.wikis.unsw.edu.au/Conda#Creating_personal_environments), then do this:
 ```
-conda activate my_env
+conda create -n my_payu python
+conda activate my_payu
+pip install git+https://github.com/payu-org/payu.git
 ```
-every time you log in.
+This only needs to be done once.
 
-The executable requires some custom modules, so do this every time you log in (more details [here](https://github.com/payu-org/payu/issues/337)):
+The executable requires some custom modules, so you need to do this before you can run (only needs to be done once per log in):
 ```
+conda activate my_payu
 module use /g/data/ik11/spack/modules
 ```
 
