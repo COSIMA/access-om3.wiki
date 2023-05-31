@@ -12,10 +12,9 @@ which requires membership of the `ik11` project - apply at https://my.nci.org.au
 
 ## Setting up a configuration
 
-There's a test configuration in the `accessom3_exe` branch of the `MOM6-CICE6` repo:
-https://github.com/COSIMA/MOM6-CICE6/tree/accessom3_exe
+There are several configurations available, [listed here](https://github.com/COSIMA/access-om3/wiki/Configurations). You should use the  `accessom3_exe` branch of these.
 
-Clone and switch to the `accessom3_exe` branch:
+For example, to run the `MOM6-CICE6` configuration, clone and switch to the `accessom3_exe` branch:
 ```
 git clone https://github.com/COSIMA/MOM6-CICE6.git
 cd COSIMA/MOM6-CICE6
