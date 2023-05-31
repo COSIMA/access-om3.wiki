@@ -46,6 +46,29 @@ Now you're ready to run:
 payu run
 ```
 
+This uses the [payu](https://github.com/payu-org/payu) workflow management tool to prepare the run and submit it as a job to the PBS job queue. See the [Gadi User Guide](https://opus.nci.org.au/display/Help/Gadi+User+Guide) to learn more about PBS job management.
+
+Check the status of the job (state 'Q'=waiting in queue, 'R'=running, 'E'=exiting, 'H'=held) with
+```
+uqstat -c
+```
+
+To kill the run early, do `qdel N`, where N is the job number (first column given by `uqstat`). If you kill the job (or it crashes), a `work` directory will be left behind after the job has disappeared from `uqstat` and you'll need to do `payu sweep` before you can run again.
+
+When your run has finished successfully, payu puts its output in `archive/output000`. payu also records a log of your experiment in the git history, including the identity of the inputs and executables used (see the files in `manifests`).
+
+To do another run, just type `payu run` again. Or to do (say) 10 runs, type `payu run -n 10` and they'll automatically be submitted one after the other.
+
+The outputs from each run will be in numbered subdirectories in `archive`.
+
+Each run creates a `restart` directory in `archive` which is used as the initial condition for the next run. These restarts can accumulate and consume disk space, but only the most recent one is needed (unless you plan to restart a new experiment from an intermediate state). 
+
+See the [payu documentation](http://payu.readthedocs.io/en/latest/design.html) for more explanation of where run output is stored.
+
+If the run is unsuccessful you can find output in `access-om3.err` and any output from the run will be in `work`. You will need to do `payu sweep` before you will be able to do another `payu run`.
+
+**WARNING** restarts are stored on `/scratch` (so will be deleted after 100 days). If you plan to continue your run in the future you'll need to store the necessary restarts somewhere safe. 
+
 ## Where to set parameters
 
 - run length: `restart_n`, `restart_option`, `stop_n` and `stop_option` in the `CLOCK_attributes` section of `nuopc.runconfig`
