@@ -21,7 +21,7 @@ cd COSIMA/MOM6-CICE6
 git checkout accessom3_exe
 ```
 
-If you've compiled your own executable you'll need to edit `exe` in `config.yaml` to point to it.
+If you've compiled your own executable you'll need to edit the [`exe`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Aconfig.yaml+exe:&type=code) entry in `config.yaml` to point to it.
 
 Running ACCESS-OM3 requires the latest `payu`. Until this is [put into the standard conda environment](https://github.com/payu-org/payu/issues/331#issuecomment-1567833177) you'll need to create a custom conda environment with the latest `payu`:
 create a `~/.condarc` file as described [here](http://climate-cms.wikis.unsw.edu.au/Conda#Creating_personal_environments), then do this:
@@ -70,7 +70,7 @@ If the run is unsuccessful you can find output in `access-om3.err` and any outpu
 
 ## Where to set parameters
 
-- run length: `restart_n`, `restart_option`, `stop_n` and `stop_option` in the `CLOCK_attributes` section of `nuopc.runconfig`
+- run length: [`restart_n`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+restart_n&type=code), [`restart_option`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+restart_option&type=code), [`stop_n`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+stop_n&type=code) and [`stop_option`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+stop_option&type=code) in the `CLOCK_attributes` section of `nuopc.runconfig`
 - coupling timesteps: set in `nuopc.runseq` and also in the `CLOCK_attributes` section of `nuopc.runconfig` **TODO: check!**
 - component timesteps: **TODO**
 - walltime limit: `walltime` in `config.yaml`
