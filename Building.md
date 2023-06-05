@@ -21,5 +21,9 @@ which are labelled by the included model components and the git hash of the acce
 ```
 and replace `ON` with `OFF` where required (note that the default is `ON` for all components). You'd probably also want to change the executable name to specify the components used.
 
+### A note on dependencies
+
+ACCESS-OM3 has several dependencies which are unavailable from NCI so we supply them via Spack using https://github.com/COSIMA/spack-config which is installed in `/g/data/ik11/spack/`.
+
 ### TODO
 We also want to coordinate with these plans https://github.com/ACCESS-NRI/model_builder
