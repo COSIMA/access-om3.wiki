@@ -10,8 +10,11 @@ After a little while you'll get shiny new executables
 bin/access-om3-CICE6-WW3-<hash>
 bin/access-om3-MOM6-CICE6-<hash>
 bin/access-om3-MOM6-CICE6-WW3-<hash>
+bin/access-om3-CICE6-WW3-Debug-<hash>
+bin/access-om3-MOM6-CICE6-Debug-<hash>
+bin/access-om3-MOM6-CICE6-WW3-Debug-<hash>
 ```
-which are labelled by the included model components and the git hash of the access-om3 repository so you can identify the sources they were built with. If the executable names also have a `-modified` suffix, this indicates that there were untracked files or uncommitted changes. If this happens it's a good idea to commit the changes and re-build so the executable sources are identifiable from the name of each executable.
+which are labelled by the included model components and the git hash of the access-om3 repository so you can identify the sources they were built with. If the executable names also have a `-modified` suffix, this indicates that there were untracked files or uncommitted changes. If this happens it's a good idea to commit the changes and re-build so the executable sources are identifiable from the name of each executable. The `-Debug` versions should not be used for production runs as they are much slower, but may be useful for getting more information on model errors.
 
 ### Customising the included components (if needed)
 
