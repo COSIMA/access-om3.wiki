@@ -68,9 +68,8 @@ If the run is unsuccessful you can find output in `access-om3.err` and any outpu
 
 **WARNING** restarts are stored on `/scratch` (so will be deleted after 100 days). If you plan to continue your run in the future you'll need to store the necessary restarts somewhere safe. 
 
-## Where to set parameters
+## Customising your experiment
 
-- run length: [`restart_n`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+restart_n&type=code), [`restart_option`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+restart_option&type=code), [`stop_n`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+stop_n&type=code) and [`stop_option`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+stop_option&type=code) in the `CLOCK_attributes` section of `nuopc.runconfig`
-- coupling timesteps: set in `nuopc.runseq` and also in the `CLOCK_attributes` section of `nuopc.runconfig` **TODO: check!**
-- component timesteps: **TODO**
-- walltime limit: `walltime` in `config.yaml`
+See the [Configurations](https://github.com/COSIMA/access-om3/wiki/Configurations) section.
+
+Before running, commit your changes before with an informative message, e.g. `git commit -am "initial setup for experiment to test... bla bla"`
