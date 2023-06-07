@@ -1,8 +1,9 @@
 # CMEPS-coupled configurations
 
-- [MOM6-CICE6-WW3](https://github.com/COSIMA/MOM6-CICE6-WW3)
-- [MOM6-CICE6](https://github.com/COSIMA/MOM6-CICE6)
-- [CICE6-WW3](https://github.com/COSIMA/CICE6-WW3)
+ACCESS-OM3 configurations are provided via these repositories. They all have a prescribed data atmosphere and runoff.
+- [MOM6-CICE6-WW3](https://github.com/COSIMA/MOM6-CICE6-WW3): 3-way coupled ocean, sea ice and waves
+- [MOM6-CICE6](https://github.com/COSIMA/MOM6-CICE6): 2-way coupled ocean and sea ice (no waves)
+- [CICE6-WW3](https://github.com/COSIMA/CICE6-WW3): 2-way coupled sea ice and waves (prescribed data ocean)
 
 These all have an `accessom3_exe` branch which uses the new access-om3 executables and is recommended.
 
@@ -29,7 +30,8 @@ The three CMEPS-coupled configurations have much in common. Here we provide a qu
 - [`nuopc.runseq`](https://github.com/COSIMA/MOM6-CICE6/blob/main/nuopc.runseq): NUOPC model component run sequence
 
 ### Where to set parameters
-
+- model executable
+  - [`exe`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Aconfig.yaml+exe:&type=code) in `config.yaml`. Pre-built executables are available in `/g/data/ik11/inputs/access-om3/bin/`; their names indicate the available model components and the [git hash of the source code](https://github.com/COSIMA/access-om3/commits/) used. Avoid using the `Debug` versions for production runs as they are much slower.
 - active model components
   - [`component_list`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+component_list&type=code) and entries in [`ALLCOMP_attributes`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+ALLCOMP_attributes&type=code) section in `nuopc.runconfig`, e.g.
 ```yaml
@@ -72,10 +74,14 @@ ALLCOMP_attributes::
   - [`start_ymd`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+start_ymd&type=code) in `CLOCK_attributes` in `nuopc.runconfig`; 
 - run length
     - [`stop_n`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+stop_n&type=code) and [`stop_option`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+stop_option&type=code) in `CLOCK_attributes` in `nuopc.runconfig`; available units for `stop_option` are listed in https://escomp.github.io/CMEPS/versions/master/html/generic.html 
+- restart frequency
+    - [`restart_n`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+restart_n&type=code) and [`restart_option`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+restart_option&type=code) in `CLOCK_attributes` in `nuopc.runconfig`; available units for `restart_option` are listed in https://escomp.github.io/CMEPS/versions/master/html/generic.html 
 - timesteps
   - coupling timesteps
     - [`*_cpl_dt`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+_cpl_dt&type=code) in `CLOCK_attributes` in `nuopc.runconfig`
     - [`nuopc.runseq`](https://github.com/COSIMA/MOM6-CICE6/blob/main/nuopc.runseq)
+- walltime limit
+  - [`walltime`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Aconfig.yaml+walltime:&type=code) in `config.yaml`
 
 # See also
 - ACCESS-NRI fork of CESM: https://github.com/ACCESS-NRI/CESM
