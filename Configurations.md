@@ -1,16 +1,83 @@
-## CMEPS-coupled configurations
+# CMEPS-coupled configurations
 
-- MOM6-CICE6-WW3 configuration: https://github.com/COSIMA/MOM6-CICE6-WW3
-- MOM6-CICE6 configuration: https://github.com/COSIMA/MOM6-CICE6
-- CICE6-WW3 configuration: https://github.com/COSIMA/CICE6-WW3
+- [MOM6-CICE6-WW3](https://github.com/COSIMA/MOM6-CICE6-WW3)
+- [MOM6-CICE6](https://github.com/COSIMA/MOM6-CICE6)
+- [CICE6-WW3](https://github.com/COSIMA/CICE6-WW3)
 
-They all have a `accessom3_exe` branch which uses the new access-om3 executables and is recommended.
+These all have an `accessom3_exe` branch which uses the new access-om3 executables and is recommended.
 
 The `main` branches are older and uses executables built from https://github.com/ACCESS-NRI/CESM - see [here](https://forum.access-hive.org.au/t/cesm-configurations-on-gadi-using-cime/115). They currently require membership of the `tm70` project **TODO: check!** - apply at https://my.nci.org.au/mancini/project/tm70 if needed.
 
-also see
+## Overview of the CMEPS configurations
+
+The three CMEPS-coupled configurations have much in common. Here we provide a quick overview of the common features, using examples from [MOM6-CICE6](https://github.com/COSIMA/MOM6-CICE6).
+
+### What the input files are for
+- [`config.yaml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/config.yaml): used by [`payu`](https://payu.readthedocs.io/en/latest/) for model setup and run 
+- [`datm_in`](https://github.com/COSIMA/MOM6-CICE6/blob/main/datm_in): data atmosphere parameters https://escomp.github.io/CDEPS/versions/master/html/datm.html
+- [`datm.streams.xml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/datm.streams.xml): sets input files for data atmosphere https://escomp.github.io/CDEPS/versions/master/html/streams.html
+- [`diag_table`](https://github.com/COSIMA/MOM6-CICE6/blob/main/diag_table): MOM6 diagnostics
+- [`drof_in`](https://github.com/COSIMA/MOM6-CICE6/blob/main/drof_in): data runoff parameters https://escomp.github.io/CDEPS/versions/master/html/drof.html
+- [`drof.streams.xml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/drof.streams.xml): sets input files for data runoff https://escomp.github.io/CDEPS/versions/master/html/streams.html
+- [`drv_in`](https://github.com/COSIMA/MOM6-CICE6/blob/main/drv_in): NUOPC driver parameters
+- [`fd.yaml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/fd.yaml): NUOPC [field dictionary](https://earthsystemmodeling.org/docs/release/latest/NUOPC_refdoc/node3.html#SECTION00032000000000000000); lists the fields potentially available for import and export for each model component 
+- [`ice_in`](https://github.com/COSIMA/MOM6-CICE6/blob/main/ice_in): CICE6 parameters
+- [`input.nml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/input.nml): MOM6 parameters
+- [`MOM_input`](https://github.com/COSIMA/MOM6-CICE6/blob/main/MOM_input): more MOM6 parameters
+- [`MOM_override`](https://github.com/COSIMA/MOM6-CICE6/blob/main/MOM_override): more MOM6 parameters
+- [`nuopc.runconfig`](https://github.com/COSIMA/MOM6-CICE6/blob/main/nuopc.runconfig): NUOPC parameters for model components
+- [`nuopc.runseq`](https://github.com/COSIMA/MOM6-CICE6/blob/main/nuopc.runseq): NUOPC model component run sequence
+
+### Where to set parameters
+
+- active model components
+  - [`component_list`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+component_list&type=code) and entries in [`ALLCOMP_attributes`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+ALLCOMP_attributes&type=code) section in `nuopc.runconfig`, e.g.
+```yaml
+component_list: MED ATM ICE OCN ROF
+ALLCOMP_attributes::
+     ATM_model = datm  # data atmosphere
+     GLC_model = sglc  # no glaciers/land ice (stub)
+     ICE_model = cice  # active sea ice (cice)
+     LND_model = slnd  # no land model (stub)
+     MED_model = cesm  # mediator
+     OCN_model = mom   # active ocean model (mom6)
+     ROF_model = drof  # data runoff
+     WAV_model = swav  # no wave model (stub)
+     ...
+```
+- fields to couple
+  - [`fd.yaml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/fd.yaml): NUOPC [field dictionary](https://earthsystemmodeling.org/docs/release/latest/NUOPC_refdoc/node3.html#SECTION00032000000000000000) lists the fields potentially available for import and export for each model component
+  - [`wavice_coupling`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+wavice_coupling&type=code) in `nuopc.runconfig`
+- remapping method
+  - [`datm.streams.xml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/datm.streams.xml) and [`drof.streams.xml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/drof.streams.xml) specify `<mapalgo>bilinear</mapalgo>` but there are better options https://escomp.github.io/CDEPS/versions/master/html/streams.html http://earthsystemmodeling.org/docs/nightly/develop/ESMF_refdoc/node5.html#sec:regrid
+  - [`rof2ocn_ice_rmapname`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+rof2ocn_ice_rmapname&type=code) and [`rof2ocn_liq_rmapname`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+rof2ocn_liq_rmapname&type=code) in `MED_attributes` in `nuopc.runconfig`
+  - [`*map*`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+map&type=code) in `MED_attributes` in `nuopc.runconfig`
+  - [`remapMethod`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runseq+remapMethod&type=code) in `nuopc.runseq`; options redist, bilinear(default), patch, nearest_stod, nearest_dtos, conserve listed in https://earthsystemmodeling.org/docs/release/latest/NUOPC_refdoc/node3.html#SECTION00034500000000000000
+- PE layout
+  - entries in [`PELAYOUT_attributes`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+PELAYOUT_attributes&type=code) section in `nuopc.runconfig`
+- IO layout
+  - entries in [`*_modelio`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+_modelio&type=code) sections in `nuopc.runconfig`
+- case name
+  - [`case_name`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+case_name&type=code) in `ALLCOMP_attributes` in `nuopc.runconfig`
+- grids
+  - [`mesh_atm`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+mesh_atm&type=code), [`mesh_ice`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+mesh_ice&type=code), [`mesh_ocn`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+mesh_ocn&type=code) in `ALLCOMP_attributes` in `nuopc.runconfig`
+  - [`mesh_rof`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+mesh_rof&type=code) in `ROF_attributes` in `nuopc.runconfig`
+  - grid dimensions [`*_nx`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+_nx&type=code), [`*_ny`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+_ny&type=code) in `MED_attributes` in `nuopc.runconfig`
+- coupling diagnostics
+  - [`*budget*`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+budget&type=code) in `MED_attributes` in `nuopc.runconfig`
+  - [`hist*`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+hist&type=code) in `MED_attributes` in `nuopc.runconfig`
+- calendar
+  - [`calendar`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+calendar&type=code) in `CLOCK_attributes` in `nuopc.runconfig`; 
+- start date
+  - [`start_ymd`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+start_ymd&type=code) in `CLOCK_attributes` in `nuopc.runconfig`; 
+- run length
+    - [`stop_n`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+stop_n&type=code) and [`stop_option`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+stop_option&type=code) in `CLOCK_attributes` in `nuopc.runconfig`; available units for `stop_option` are listed in https://escomp.github.io/CMEPS/versions/master/html/generic.html 
+- timesteps
+  - coupling timesteps
+    - [`*_cpl_dt`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+_cpl_dt&type=code) in `CLOCK_attributes` in `nuopc.runconfig`
+    - [`nuopc.runseq`](https://github.com/COSIMA/MOM6-CICE6/blob/main/nuopc.runseq)
+
+# See also
 - ACCESS-NRI fork of CESM: https://github.com/ACCESS-NRI/CESM
 - MOM6 in CESM: https://github.com/ESCOMP/MOM_interface/wiki
-
-## FMS-coupled configuration
-- Shuo Li's WW3-MOM6-SIS2 coupled model https://github.com/shuoli-code/MOM6_WW3_SIS2_coupled
+- Shuo Li's WW3-MOM6-SIS2 FMS-coupled model configuration https://github.com/shuoli-code/MOM6_WW3_SIS2_coupled
