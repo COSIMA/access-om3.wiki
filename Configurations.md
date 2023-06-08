@@ -73,15 +73,21 @@ ALLCOMP_attributes::
 - start date
   - [`start_ymd`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+start_ymd&type=code) in `CLOCK_attributes` in `nuopc.runconfig`; 
 - run length
-    - [`stop_n`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+stop_n&type=code) and [`stop_option`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+stop_option&type=code) in `CLOCK_attributes` in `nuopc.runconfig`; available units for `stop_option` are listed in https://escomp.github.io/CMEPS/versions/master/html/generic.html 
+    - [`stop_n`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+stop_n&type=code) and [`stop_option`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+stop_option&type=code) in `CLOCK_attributes` in `nuopc.runconfig`; available units for `stop_option` are listed [here](https://escomp.github.io/CMEPS/versions/master/html/generic.html)
 - restart frequency
-    - [`restart_n`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+restart_n&type=code) and [`restart_option`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+restart_option&type=code) in `CLOCK_attributes` in `nuopc.runconfig`; available units for `restart_option` are listed in https://escomp.github.io/CMEPS/versions/master/html/generic.html 
+    - [`restart_n`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+restart_n&type=code) and [`restart_option`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+restart_option&type=code) in `CLOCK_attributes` in `nuopc.runconfig`; available units for `restart_option` are listed [here](https://escomp.github.io/CMEPS/versions/master/html/generic.html)
 - timesteps - see [here](https://earthsystemmodeling.org/docs/release/latest/NUOPC_refdoc/node3.html#SECTION00035000000000000000)
   - coupling timesteps
     - [`*_cpl_dt`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+_cpl_dt&type=code) in `CLOCK_attributes` in `nuopc.runconfig`
     - [`nuopc.runseq`](https://github.com/COSIMA/MOM6-CICE6/blob/main/nuopc.runseq)
 - walltime limit
   - [`walltime`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Aconfig.yaml+walltime:&type=code) in `config.yaml`
+- forcing data
+  - atmospheric forcing
+    - [`datm.streams.xml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/datm.streams.xml) sets individual file paths relative to [this entry](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Aconfig.yaml+"datm+JRA+stream"&type=code) in the `input` section of [`config.yaml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/config.yaml); see [DATM](https://escomp.github.io/CDEPS/versions/master/html/datm.html) and [streams](https://escomp.github.io/CDEPS/versions/master/html/streams.html) docs
+  - runoff
+    - [`drof.streams.xml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/drof.streams.xml) sets individual file paths relative to [this entry](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Aconfig.yaml+"drof+stream"&type=code) in the `input` section of [`config.yaml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/config.yaml); see [DROF](https://escomp.github.io/CDEPS/versions/master/html/drof.html) and [streams](https://escomp.github.io/CDEPS/versions/master/html/streams.html) docs
+
 
 # See also
 - ACCESS-NRI fork of CESM: https://github.com/ACCESS-NRI/CESM
