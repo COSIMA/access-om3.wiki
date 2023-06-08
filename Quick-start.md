@@ -4,7 +4,7 @@ Follow the steps in the [README](https://github.com/COSIMA/access-om3#readme).
 
 ### Build `access-om3` executable (optional)
 
-See https://github.com/COSIMA/access-om3/wiki/Building if you want to build access-om3 yourself.
+See [here](https://github.com/COSIMA/access-om3/wiki/Building) if you want to build access-om3 yourself.
 
 Otherwise you can use a precompiled executable from
 `/g/data/ik11/inputs/access-om3/bin/`
