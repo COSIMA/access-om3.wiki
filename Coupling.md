@@ -3,3 +3,4 @@ We couple the model components using the [CMEPS mediator](https://escomp.github.
 ## Coupler docs
 - [CMEPS docs](https://escomp.github.io/CMEPS/versions/master/html/index.html)
 - [NUOPC and ESMF docs](https://earthsystemmodeling.org/doc/)
+- [ESMF glossary](https://earthsystemmodeling.org/docs/release/latest/ESMF_usrdoc/node15.html)
