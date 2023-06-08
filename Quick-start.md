@@ -1,8 +1,4 @@
-## Download sources and build `access-om3` executable (optional)
-
-Follow the steps in the [README](https://github.com/COSIMA/access-om3#readme).
-
-### Build `access-om3` executable (optional)
+## Build `access-om3` executable (optional)
 
 See [here](https://github.com/COSIMA/access-om3/wiki/Building) if you want to build access-om3 yourself.
 
