@@ -1,8 +1,10 @@
 If you don't want to use a precompiled executable from `/g/data/ik11/inputs/access-om3/bin/`, you can build it yourself.
 Building access-om3 requires membership of the `ik11` project - apply at https://my.nci.org.au/mancini/project/ik11 if needed.
 
-Then `cd` to your clone of access-om3 (see the [README](https://github.com/COSIMA/access-om3#readme) for how to clone), and type
+First clone access-om3 following the steps in the [README](https://github.com/COSIMA/access-om3#readme).
+Then do
 ```
+cd access-om3
 ./build.sh
 ```
 After a little while you'll get shiny new executables:
