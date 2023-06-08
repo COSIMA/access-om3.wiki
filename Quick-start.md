@@ -72,4 +72,4 @@ If the run is unsuccessful you can find output in `access-om3.err` and any outpu
 
 See the [Configurations](https://github.com/COSIMA/access-om3/wiki/Configurations) section.
 
-Before running, commit your changes before with an informative message, e.g. `git commit -am "initial setup for experiment to test... bla bla"`
+Before running, commit your changes with an informative message, e.g. `git commit -am "initial setup for experiment to test... bla bla"`
