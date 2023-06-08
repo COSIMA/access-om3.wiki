@@ -13,7 +13,7 @@ The `main` branches are older and uses executables built from https://github.com
 
 The three CMEPS-coupled configurations have much in common. Here we provide a quick overview of the common features, using examples from [MOM6-CICE6](https://github.com/COSIMA/MOM6-CICE6).
 
-### What the input files are for
+### What the configuration files are for
 - [`config.yaml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/config.yaml): used by [`payu`](https://payu.readthedocs.io/en/latest/) for model setup and run 
 - [`datm_in`](https://github.com/COSIMA/MOM6-CICE6/blob/main/datm_in): data atmosphere parameters https://escomp.github.io/CDEPS/versions/master/html/datm.html
 - [`datm.streams.xml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/datm.streams.xml): sets input files for data atmosphere https://escomp.github.io/CDEPS/versions/master/html/streams.html
