@@ -7,7 +7,7 @@ ACCESS-OM3 configurations are provided via these repositories. They all have a p
 
 These all have an `accessom3_exe` branch which uses the new access-om3 executables and is recommended.
 
-The `main` branches are older and uses executables built from https://github.com/ACCESS-NRI/CESM - see [here](https://forum.access-hive.org.au/t/cesm-configurations-on-gadi-using-cime/115). They currently require membership of the `tm70` project **TODO: check!** - apply at https://my.nci.org.au/mancini/project/tm70 if needed.
+The `main` branches are older and use executables built from https://github.com/ACCESS-NRI/CESM - see [here](https://forum.access-hive.org.au/t/cesm-configurations-on-gadi-using-cime/115). They currently require membership of the `tm70` project **TODO: check!** - apply at https://my.nci.org.au/mancini/project/tm70 if needed.
 
 ## Overview of the CMEPS configurations
 
