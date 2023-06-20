@@ -51,7 +51,7 @@ ALLCOMP_attributes::
   - the actual fields that are coupled are determined at compile time by the NUOPC cap code for [MOM6](https://github.com/mom-ocean/MOM6/tree/main/config_src/drivers/nuopc_cap), [CICE6](https://github.com/ESCOMP/CICE/tree/main/cicecore/drivers/nuopc/cmeps) and [WW3](https://github.com/ESCOMP/WW3/blob/dev/unified/model/src/wav_import_export.F90)
   - [`fd.yaml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/fd.yaml): NUOPC [field dictionary](https://earthsystemmodeling.org/docs/release/latest/NUOPC_refdoc/node3.html#SECTION00032000000000000000) lists the fields potentially available for import and export for each model component
   - [`wavice_coupling`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+wavice_coupling&type=code) in `nuopc.runconfig`
-- remapping method
+- remapping/redistribution method
   - [`datm.streams.xml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/datm.streams.xml) and [`drof.streams.xml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/drof.streams.xml) specify `<mapalgo>bilinear</mapalgo>` but there are better options https://escomp.github.io/CDEPS/versions/master/html/streams.html http://earthsystemmodeling.org/docs/nightly/develop/ESMF_refdoc/node5.html#sec:regrid
   - [`rof2ocn_ice_rmapname`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+rof2ocn_ice_rmapname&type=code) and [`rof2ocn_liq_rmapname`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+rof2ocn_liq_rmapname&type=code) in `MED_attributes` in `nuopc.runconfig`
   - [`*map*`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+map&type=code) in `MED_attributes` in `nuopc.runconfig`
