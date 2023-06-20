@@ -21,13 +21,13 @@ The three CMEPS-coupled configurations have much in common. Here we provide a qu
 - [`drof_in`](https://github.com/COSIMA/MOM6-CICE6/blob/main/drof_in): data runoff parameters https://escomp.github.io/CDEPS/versions/master/html/drof.html
 - [`drof.streams.xml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/drof.streams.xml): sets input files for data runoff https://escomp.github.io/CDEPS/versions/master/html/streams.html
 - [`drv_in`](https://github.com/COSIMA/MOM6-CICE6/blob/main/drv_in): NUOPC driver parameters
-- [`fd.yaml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/fd.yaml): NUOPC [field dictionary](https://earthsystemmodeling.org/docs/release/latest/NUOPC_refdoc/node3.html#SECTION00032000000000000000) read by the NUOPC driver; lists the fields potentially available for import and export for each model component; `standard_name`s are used for [field pairing](https://earthsystemmodeling.org/docs/release/latest/NUOPC_refdoc/node3.html#SECTION00034200000000000000) during initialisation
+- [`fd.yaml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/fd.yaml): NUOPC [field dictionary](https://earthsystemmodeling.org/docs/release/ESMF_8_4_2/NUOPC_refdoc/node3.html#SECTION00032000000000000000) read by the NUOPC driver; lists the fields potentially available for import and export for each model component; `standard_name`s are used for [field pairing](https://earthsystemmodeling.org/docs/release/ESMF_8_4_2/NUOPC_refdoc/node3.html#SECTION00034200000000000000) during initialisation
 - [`ice_in`](https://github.com/COSIMA/MOM6-CICE6/blob/main/ice_in): CICE6 parameters
 - [`input.nml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/input.nml): MOM6 parameters
 - [`MOM_input`](https://github.com/COSIMA/MOM6-CICE6/blob/main/MOM_input): more MOM6 parameters
 - [`MOM_override`](https://github.com/COSIMA/MOM6-CICE6/blob/main/MOM_override): more MOM6 parameters
 - [`nuopc.runconfig`](https://github.com/COSIMA/MOM6-CICE6/blob/main/nuopc.runconfig): read by NUOPC driver; supplies driver-related parameters for model components
-- [`nuopc.runseq`](https://github.com/COSIMA/MOM6-CICE6/blob/main/nuopc.runseq): read by NUOPC driver; defines model component run sequence using [this syntax](https://earthsystemmodeling.org/docs/release/latest/NUOPC_refdoc/node4.html#SECTION000411300000000000000)
+- [`nuopc.runseq`](https://github.com/COSIMA/MOM6-CICE6/blob/main/nuopc.runseq): read by NUOPC driver; defines model component run sequence using [this syntax](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/NUOPC_refdoc/node4.html#SECTION000411300000000000000)
 
 ### Where to set parameters
 - model executable
@@ -49,14 +49,14 @@ ALLCOMP_attributes::
 ```
 - fields to couple
   - the actual fields that are coupled are determined at compile time by the NUOPC cap code for [MOM6](https://github.com/mom-ocean/MOM6/tree/main/config_src/drivers/nuopc_cap), [CICE6](https://github.com/ESCOMP/CICE/tree/main/cicecore/drivers/nuopc/cmeps) and [WW3](https://github.com/ESCOMP/WW3/blob/dev/unified/model/src/wav_import_export.F90)
-  - [`fd.yaml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/fd.yaml): NUOPC [field dictionary](https://earthsystemmodeling.org/docs/release/latest/NUOPC_refdoc/node3.html#SECTION00032000000000000000) lists the fields potentially available for import and export for each model component
+  - [`fd.yaml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/fd.yaml): NUOPC [field dictionary](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/NUOPC_refdoc/node3.html#SECTION00032000000000000000) lists the fields potentially available for import and export for each model component
   - [`wavice_coupling`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+wavice_coupling&type=code) in `nuopc.runconfig`
 - remapping/redistribution method
   - [`datm.streams.xml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/datm.streams.xml) and [`drof.streams.xml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/drof.streams.xml) specify `<mapalgo>bilinear</mapalgo>` but there are better options https://escomp.github.io/CDEPS/versions/master/html/streams.html http://earthsystemmodeling.org/docs/nightly/develop/ESMF_refdoc/node5.html#sec:regrid
   - [`rof2ocn_ice_rmapname`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+rof2ocn_ice_rmapname&type=code) and [`rof2ocn_liq_rmapname`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+rof2ocn_liq_rmapname&type=code) in `MED_attributes` in `nuopc.runconfig`
   - [`*map*`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+map&type=code) in `MED_attributes` in `nuopc.runconfig`
-  - [`remapMethod`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runseq+remapMethod&type=code) in `nuopc.runseq`; options redist, bilinear(default), patch, nearest_stod, nearest_dtos, conserve listed in https://earthsystemmodeling.org/docs/release/latest/NUOPC_refdoc/node3.html#SECTION00034500000000000000
-- PE layout - see [here](https://earthsystemmodeling.org/docs/release/latest/NUOPC_refdoc/node3.html#SECTION00037000000000000000)
+  - [`remapMethod`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runseq+remapMethod&type=code) in `nuopc.runseq`; options redist, bilinear(default), patch, nearest_stod, nearest_dtos, conserve listed in https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/NUOPC_refdoc/node3.html#SECTION00034500000000000000
+- PE layout - see [here](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/NUOPC_refdoc/node3.html#SECTION00037000000000000000)
   - entries in [`PELAYOUT_attributes`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+PELAYOUT_attributes&type=code) section in `nuopc.runconfig`
 - IO layout
   - entries in [`*_modelio`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+_modelio&type=code) sections in `nuopc.runconfig`
@@ -77,7 +77,7 @@ ALLCOMP_attributes::
     - [`stop_n`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+stop_n&type=code) and [`stop_option`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+stop_option&type=code) in `CLOCK_attributes` in `nuopc.runconfig`; available units for `stop_option` are listed [here](https://escomp.github.io/CMEPS/versions/master/html/generic.html)
 - restart frequency
     - [`restart_n`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+restart_n&type=code) and [`restart_option`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+restart_option&type=code) in `CLOCK_attributes` in `nuopc.runconfig`; available units for `restart_option` are listed [here](https://escomp.github.io/CMEPS/versions/master/html/generic.html)
-- timesteps - see [here](https://earthsystemmodeling.org/docs/release/latest/NUOPC_refdoc/node3.html#SECTION00035000000000000000)
+- timesteps - see [here](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/NUOPC_refdoc/node3.html#SECTION00035000000000000000)
   - coupling timesteps
     - [`*_cpl_dt`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+_cpl_dt&type=code) in `CLOCK_attributes` in `nuopc.runconfig`
     - [`nuopc.runseq`](https://github.com/COSIMA/MOM6-CICE6/blob/main/nuopc.runseq)
