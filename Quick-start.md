@@ -1,10 +1,9 @@
 ## Build `access-om3` executable (optional)
 
-See [here](https://github.com/COSIMA/access-om3/wiki/Building) if you want to build access-om3 yourself.
+It's easiest to use avoid building access-om3 by using precompiled executable from
+`/g/data/ik11/inputs/access-om3/bin/`. This requires membership of the `ik11` project - apply [here](https://my.nci.org.au/mancini/project/ik11) if needed.
 
-Otherwise you can use a precompiled executable from
-`/g/data/ik11/inputs/access-om3/bin/`
-which requires membership of the `ik11` project - apply at https://my.nci.org.au/mancini/project/ik11 if needed.
+However, if you want to make code changes you'll need to build access-om3 yourself. See [here](https://github.com/COSIMA/access-om3/wiki/Building) to find out how.
 
 ## Setting up a configuration
 
@@ -65,6 +64,6 @@ If the run is unsuccessful you can find output in `access-om3.err` and any outpu
 
 ## Customising your experiment
 
-See the [Configurations](https://github.com/COSIMA/access-om3/wiki/Configurations) section.
+See the [Configurations](https://github.com/COSIMA/access-om3/wiki/Configurations) section to find out how to set various parameters.
 
 Before running, commit your changes with an informative message, e.g. `git commit -am "initial setup for experiment to test... bla bla"`
