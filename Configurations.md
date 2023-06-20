@@ -21,7 +21,7 @@ The three CMEPS-coupled configurations have much in common. Here we provide a qu
 - [`drof_in`](https://github.com/COSIMA/MOM6-CICE6/blob/main/drof_in): data runoff parameters https://escomp.github.io/CDEPS/versions/master/html/drof.html
 - [`drof.streams.xml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/drof.streams.xml): sets input files for data runoff https://escomp.github.io/CDEPS/versions/master/html/streams.html
 - [`drv_in`](https://github.com/COSIMA/MOM6-CICE6/blob/main/drv_in): NUOPC driver parameters
-- [`fd.yaml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/fd.yaml): NUOPC [field dictionary](https://earthsystemmodeling.org/docs/release/latest/NUOPC_refdoc/node3.html#SECTION00032000000000000000) read by the NUOPC driver; lists the fields potentially available for import and export for each model component 
+- [`fd.yaml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/fd.yaml): NUOPC [field dictionary](https://earthsystemmodeling.org/docs/release/latest/NUOPC_refdoc/node3.html#SECTION00032000000000000000) read by the NUOPC driver; lists the fields potentially available for import and export for each model component; `standard_name`s are used for [field pairing](https://earthsystemmodeling.org/docs/release/latest/NUOPC_refdoc/node3.html#SECTION00034200000000000000) during initialisation
 - [`ice_in`](https://github.com/COSIMA/MOM6-CICE6/blob/main/ice_in): CICE6 parameters
 - [`input.nml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/input.nml): MOM6 parameters
 - [`MOM_input`](https://github.com/COSIMA/MOM6-CICE6/blob/main/MOM_input): more MOM6 parameters
