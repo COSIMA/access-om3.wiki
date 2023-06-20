@@ -16,10 +16,10 @@ The three CMEPS-coupled configurations have much in common. Here we provide a qu
 ### What the configuration files are for
 - [`config.yaml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/config.yaml): used by [`payu`](https://payu.readthedocs.io/en/latest/) for model setup and run 
 - [`datm_in`](https://github.com/COSIMA/MOM6-CICE6/blob/main/datm_in): data atmosphere [parameters](https://escomp.github.io/CDEPS/versions/master/html/datm.html)
-- [`datm.streams.xml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/datm.streams.xml): sets input files for data atmosphere https://escomp.github.io/CDEPS/versions/master/html/streams.html
+- [`datm.streams.xml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/datm.streams.xml): sets input files for data atmosphere in [this format](https://escomp.github.io/CDEPS/versions/master/html/streams.html#data-model-stream-input)
 - [`diag_table`](https://github.com/COSIMA/MOM6-CICE6/blob/main/diag_table): MOM6 diagnostics
 - [`drof_in`](https://github.com/COSIMA/MOM6-CICE6/blob/main/drof_in): data runoff [parameters](https://escomp.github.io/CDEPS/versions/master/html/drof.html)
-- [`drof.streams.xml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/drof.streams.xml): sets input files for data runoff https://escomp.github.io/CDEPS/versions/master/html/streams.html
+- [`drof.streams.xml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/drof.streams.xml): sets input files for data runoff in [this format](https://escomp.github.io/CDEPS/versions/master/html/streams.html#data-model-stream-input)
 - [`drv_in`](https://github.com/COSIMA/MOM6-CICE6/blob/main/drv_in): NUOPC driver parameters
 - [`fd.yaml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/fd.yaml): NUOPC [field dictionary](https://earthsystemmodeling.org/docs/release/ESMF_8_4_2/NUOPC_refdoc/node3.html#SECTION00032000000000000000) read by the NUOPC driver; lists the fields potentially available for import and export for each model component; `standard_name`s are used for [field pairing](https://earthsystemmodeling.org/docs/release/ESMF_8_4_2/NUOPC_refdoc/node3.html#SECTION00034200000000000000) during initialisation
 - [`ice_in`](https://github.com/COSIMA/MOM6-CICE6/blob/main/ice_in): CICE6 parameters
