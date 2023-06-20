@@ -57,8 +57,7 @@ To do another run, just type `payu run` again. Or to do (say) 10 runs, type `pay
 The outputs from each run will be in numbered subdirectories in `archive`.
 
 Each run creates a `restart` directory in `archive` which is used as the initial condition for the next run. These restarts can accumulate and consume disk space, but only the most recent one is needed (unless you plan to restart a new experiment from an intermediate state). 
-
-See the [payu documentation](http://payu.readthedocs.io/en/latest) for more explanation of where run output is stored.
+See the [payu documentation](http://payu.readthedocs.io/en/latest) for more information.
 
 If the run is unsuccessful you can find output in `access-om3.err` and any output from the run will be in `work`. You will need to do `payu sweep` before you will be able to do another `payu run`.
 
