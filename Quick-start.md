@@ -1,6 +1,6 @@
 ## Build `access-om3` executable (optional)
 
-It's easiest to use avoid building access-om3 by using precompiled executable from
+It's easiest to use avoid building access-om3 by using a precompiled executable from
 `/g/data/ik11/inputs/access-om3/bin/`. This requires membership of the `ik11` project - apply [here](https://my.nci.org.au/mancini/project/ik11) if needed.
 
 However, if you want to make code changes you'll need to build access-om3 yourself. See [here](https://github.com/COSIMA/access-om3/wiki/Building) to find out how.
