@@ -56,7 +56,9 @@ ALLCOMP_attributes::
   - [`rof2ocn_ice_rmapname`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+rof2ocn_ice_rmapname&type=code) and [`rof2ocn_liq_rmapname`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+rof2ocn_liq_rmapname&type=code) in `MED_attributes` in `nuopc.runconfig`
   - [`*map*`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+map&type=code) in `MED_attributes` in `nuopc.runconfig`
   - [`remapMethod`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runseq+remapMethod&type=code) in `nuopc.runseq`; options are `redist`, `bilinear` (the default), `patch`, `nearest_stod`, `nearest_dtos`, `conserve`. For strict bit-for-bit reproducibility `srcTermProcessing=1` and `termOrder=srcseq` are also required. See details [here](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/NUOPC_refdoc/node3.html#SECTION00034500000000000000) and [here](http://earthsystemmodeling.org/docs/release/ESMF_8_3_1/ESMF_refdoc/node5.html#sec:regrid).  
-- PE layout - see [here](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/NUOPC_refdoc/node3.html#SECTION00037000000000000000)
+- time interpolation of coupled fields
+  - specified via `tintalgo` in [`datm.streams.xml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/datm.streams.xml) and [`drof.streams.xml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/drof.streams.xml) - see [here](https://escomp.github.io/CDEPS/versions/master/html/streams.html#data-model-stream-input) for options
+- Processor layout - see [here](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/NUOPC_refdoc/node3.html#SECTION00037000000000000000)
   - entries in [`PELAYOUT_attributes`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+PELAYOUT_attributes&type=code) section in `nuopc.runconfig`
 - IO layout
   - entries in [`*_modelio`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+_modelio&type=code) sections in `nuopc.runconfig`
