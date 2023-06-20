@@ -28,13 +28,13 @@ pip install git+https://github.com/payu-org/payu.git
 ```
 This only needs to be done once.
 
+## Running
+
 The executable requires some custom modules, so you need to do this before you can run (only needs to be done once per log in):
 ```
 conda activate my_payu
 module use /g/data/ik11/spack/modules
 ```
-
-## Running
 
 Now you're ready to run:
 ```
