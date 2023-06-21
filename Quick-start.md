@@ -18,21 +18,13 @@ git checkout accessom3_exe
 
 If you've compiled your own executable you'll need to edit the [`exe`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Aconfig.yaml+exe:&type=code) entry in `config.yaml` to point to it.
 
-Running ACCESS-OM3 requires the latest `payu`. Until this is [put into the standard conda environment](https://github.com/payu-org/payu/issues/331#issuecomment-1567833177) you'll need to create a custom conda environment with the latest `payu`:
-create a `~/.condarc` file as described [here](http://climate-cms.wikis.unsw.edu.au/Conda#Creating_personal_environments), then do this:
-```
-conda create -n my_payu python
-conda activate my_payu
-pip install git+https://github.com/payu-org/payu.git
-```
-This only needs to be done once.
-
 ## Running
 
-The executable requires some custom modules, so you need to do this before you can run (only needs to be done once per log in):
+Running ACCESS-OM3 requires an updated `payu`, available from `analysis3-23.04` (currently `analysis3-unstable`) or later, and the executable requires some custom modules, so you need to do this before you can run (only needs to be done once per log in, or you can put this in your `~/.bash_profile` to do it automatically each login):
 ```
-conda activate my_payu
+module use /g/data/hh5/public/modules
 module use /g/data/ik11/spack/modules
+module load conda/analysis3-unstable
 ```
 
 Now you're ready to run:
