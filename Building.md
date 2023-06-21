@@ -33,4 +33,5 @@ and replace `ON` with `OFF` where required (note that the default is `ON` for al
 ACCESS-OM3 has several dependencies which are unavailable from NCI, so we supply them via Spack using https://github.com/COSIMA/spack-config which is installed in `/g/data/ik11/spack/`.
 
 ### TODO
-We also want to coordinate with these plans https://github.com/ACCESS-NRI/model_builder
+- comment here on whether the executables are suitable for all cpus (ie queues) on gadi
+- We also want to coordinate with these plans https://github.com/ACCESS-NRI/model_builder
