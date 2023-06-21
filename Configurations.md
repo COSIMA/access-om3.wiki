@@ -49,7 +49,7 @@ ALLCOMP_attributes::
 ```
 - fields to couple
   - [`fd.yaml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/fd.yaml): NUOPC [field dictionary](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/NUOPC_refdoc/node3.html#SECTION00032000000000000000) defines standard metadata for fields that may be available for import and/or export from model components
-  - the fields available to be imported/exported for coupling are determined at compile time by the NUOPC cap code for [MOM6](https://github.com/mom-ocean/MOM6/tree/main/config_src/drivers/nuopc_cap), [CICE6](https://github.com/ESCOMP/CICE/tree/main/cicecore/drivers/nuopc/cmeps) and [WW3](https://github.com/ESCOMP/WW3/blob/dev/unified/model/src/wav_import_export.F90)
+  - the fields available to be imported/exported for coupling are determined by the NUOPC cap code for [MOM6](https://github.com/mom-ocean/MOM6/tree/main/config_src/drivers/nuopc_cap), [CICE6](https://github.com/ESCOMP/CICE/tree/main/cicecore/drivers/nuopc/cmeps), [WW3](https://github.com/ESCOMP/WW3/blob/dev/unified/model/src/wav_import_export.F90), [DATM](https://github.com/ESCOMP/CDEPS/tree/main/datm) and [DROF](https://github.com/ESCOMP/CDEPS/tree/main/drof)
   - whether those fields are actually coupled is determined by the CMEPS mediator at run time - see [here](https://escomp.github.io/CMEPS/versions/master/html/esmflds.html)
   - also see [`wavice_coupling`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+wavice_coupling&type=code) in `nuopc.runconfig`
 - remapping/redistribution method
