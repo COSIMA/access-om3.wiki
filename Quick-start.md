@@ -1,4 +1,4 @@
-## Build `access-om3` executable (optional)
+## Building `access-om3` executable (optional)
 
 It's easiest to use avoid building access-om3 by using a precompiled executable from
 `/g/data/ik11/inputs/access-om3/bin/`. This requires membership of the `ik11` project - apply [here](https://my.nci.org.au/mancini/project/ik11) if needed.
