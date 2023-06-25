@@ -74,6 +74,8 @@ ALLCOMP_attributes::
 - coupling diagnostics
   - [`*budget*`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+budget&type=code) in `MED_attributes` in `nuopc.runconfig`
   - [`hist*`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+hist&type=code) in `MED_attributes` in `nuopc.runconfig`
+- verbosity in ESMF log files (`archive/output*/log/*.log`)
+  - [`Verbosity`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+Verbosity&type=code) in attributes for model components in `nuopc.runconfig`; can be `off`, `low`, `high`, `max` - see [here](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/NUOPC_refdoc/node3.html#SECTION00033000000000000000).
 - calendar
   - [`calendar`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+calendar&type=code) in `CLOCK_attributes` in `nuopc.runconfig`; 
 - start date
