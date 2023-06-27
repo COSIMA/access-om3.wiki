@@ -13,4 +13,4 @@ These components are coupled exclusively via the [CMEPS](https://github.com/COSI
 
 The active model components are coupled via their NUOPC caps: [MOM6](https://github.com/mom-ocean/MOM6/tree/main/config_src/drivers/nuopc_cap), [CICE6](https://github.com/ESCOMP/CICE/tree/main/cicecore/drivers/nuopc/cmeps), [WW3](https://github.com/ESCOMP/WW3/blob/dev/unified/model/src/wav_import_export.F90).
 
-NUOPC is provided via the ESMF library built by https://github.com/COSIMA/spack-config, which is installed in /g/data/ik11/spack/
+NUOPC is provided via the ESMF library in `/g/data/ik11/spack/` and was built by https://github.com/COSIMA/spack-config
