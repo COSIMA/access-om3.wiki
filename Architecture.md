@@ -1,3 +1,11 @@
+# ACCESS-OM3 (MOM6-CICE6-WW3) architecture
+
+ACCESS-OM3 is a single executable, consisting of the NUOPC driver (the main program) and several model components, each wrapped in a NUOPC cap; the caps are coupled through the CMEPS mediator via NUOPC connectors. See [here](https://earthsystemmodeling.org/nuopc/) for an overview of how NUOPC works.
+
+![ACCESS-OM3 architecture](https://github.com/COSIMA/access-om3/assets/31054815/42823daf-fd0f-4ac8-95b5-453f6f53e9f6)
+
+# Overview of codebase
+
 The ACCESS-OM3 code repository consists mostly of submodules containing the code for each model component.
 
 The top level code (main program) for each executable is the CMEPS driver [`CMEPS/CMEPS/cesm/driver/esmApp.F90`](https://github.com/ESCOMP/CMEPS/blob/606eb397d4e66f8fa3417e7e8fd2b2b4b3c222b4/cesm/driver/esmApp.F90). This is the NUOPC driver.
