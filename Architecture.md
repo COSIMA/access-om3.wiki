@@ -1,1 +1,16 @@
-The top level code (main program) for each executable is the CMEPS driver [`CMEPS/CMEPS/cesm/driver/esmApp.F90`](https://github.com/ESCOMP/CMEPS/blob/606eb397d4e66f8fa3417e7e8fd2b2b4b3c222b4/cesm/driver/esmApp.F90). 
+The ACCESS-OM3 code repository consists mostly of submodules containing the code for each model component.
+
+The top level code (main program) for each executable is the CMEPS driver [`CMEPS/CMEPS/cesm/driver/esmApp.F90`](https://github.com/ESCOMP/CMEPS/blob/606eb397d4e66f8fa3417e7e8fd2b2b4b3c222b4/cesm/driver/esmApp.F90). This is the NUOPC driver.
+
+The [build system](https://github.com/COSIMA/access-om3/wiki/Building) compiles a set of executables with different selections of these model components:
+- ocean: [MOM6](https://github.com/COSIMA/access-om3/tree/master/MOM6) active model or DOCN prescribed data model from [CDEPS](https://github.com/COSIMA/access-om3/tree/master/CDEPS) or nothing (stub)
+- sea ice: [CICE6](https://github.com/COSIMA/access-om3/tree/master/CICE) active model or DICE prescribed data model from [CDEPS](https://github.com/COSIMA/access-om3/tree/master/CDEPS) or nothing (stub)
+- waves: [WW3](https://github.com/COSIMA/access-om3/tree/master/WW3) active model or nothing (stub)
+- atmosphere: DATM prescribed data model from [CDEPS](https://github.com/COSIMA/access-om3/tree/master/CDEPS)
+- runoff: DROF prescribed data model from [CDEPS](https://github.com/COSIMA/access-om3/tree/master/CDEPS)
+
+These components are coupled exclusively via the [CMEPS](https://github.com/COSIMA/access-om3/tree/master/CMEPS) NUOPC mediator.
+
+The active model components are coupled via their NUOPC caps: [MOM6](https://github.com/mom-ocean/MOM6/tree/main/config_src/drivers/nuopc_cap), [CICE6](https://github.com/ESCOMP/CICE/tree/main/cicecore/drivers/nuopc/cmeps), [WW3](https://github.com/ESCOMP/WW3/blob/dev/unified/model/src/wav_import_export.F90).
+
+NUOPC is provided via the ESMF library built by https://github.com/COSIMA/spack-config, which is installed in /g/data/ik11/spack/
