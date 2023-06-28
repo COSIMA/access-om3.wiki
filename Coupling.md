@@ -1,4 +1,4 @@
-As shown on the [model architecture](https://github.com/COSIMA/access-om3/wiki/Architecture) page, we couple the model components using the [CMEPS mediator](https://escomp.github.io/CMEPS/versions/master/html/index.html), which is a NUOPC-compliant mediator using ESMF. See discussions [here](https://github.com/COSIMA/access-om3/discussions/7#discussioncomment-3446345) and [here](https://github.com/COSIMA/access-om3/discussions/9) for more information.
+As shown on the [model architecture](https://github.com/COSIMA/access-om3/wiki/Architecture) page, we couple the model components using NUOPC with the [CMEPS mediator](https://escomp.github.io/CMEPS/versions/master/html/index.html). NUOPC is an interoperability layer for ESMF which standardises how model components interact. See discussions [here](https://github.com/COSIMA/access-om3/discussions/7#discussioncomment-3446345) and [here](https://github.com/COSIMA/access-om3/discussions/9) for more information.
 
 ## Coupler docs
 - [Overview of how NUOPC works](https://earthsystemmodeling.org/nuopc/)
