@@ -78,7 +78,7 @@ ALLCOMP_attributes::
 - verbosity in ESMF log files (`archive/output*/log/*.log`)
   - [`Verbosity`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+Verbosity&type=code) in attributes for model components in `nuopc.runconfig`; can be `off`, `low`, `high`, `max` - see [here](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/NUOPC_refdoc/node3.html#SECTION00033000000000000000).
 - calendar
-  - [`calendar`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+calendar&type=code) in `CLOCK_attributes` in `nuopc.runconfig`; 
+  - [`calendar`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+calendar&type=code) in `CLOCK_attributes` in `nuopc.runconfig`; can be either [`NO_LEAP` or `GREGORIAN`](https://github.com/search?q=repo%3AESCOMP%2FCMEPS+path%3Acesm%2Fdriver%2F+NO_LEAP+GREGORIAN&type=code)
 - start date
   - [`start_ymd`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+start_ymd&type=code) in `CLOCK_attributes` in `nuopc.runconfig`; 
 - run length
