@@ -91,6 +91,8 @@ ALLCOMP_attributes::
     - [`nuopc.runseq`](https://github.com/COSIMA/MOM6-CICE6/blob/main/nuopc.runseq)
 - walltime limit
   - [`walltime`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Aconfig.yaml+walltime:&type=code) in `config.yaml`
+- number of ensemble members
+  - [`ninst`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+ninst&type=code) in `PELAYOUT_attributes` in `nuopc.runconfig`
 - forcing data
   - atmospheric forcing
     - [`datm.streams.xml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/datm.streams.xml) sets individual file paths relative to [this entry](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Aconfig.yaml+"datm+JRA+stream"&type=code) in the `input` section of [`config.yaml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/config.yaml); see [DATM](https://escomp.github.io/CDEPS/versions/master/html/datm.html) and [streams](https://escomp.github.io/CDEPS/versions/master/html/streams.html) docs
