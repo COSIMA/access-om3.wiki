@@ -27,7 +27,7 @@ The three CMEPS-coupled configurations have much in common. Here we provide a qu
 - [`input.nml`](https://github.com/COSIMA/MOM6-CICE6/blob/main/input.nml): MOM6 parameters
 - [`MOM_input`](https://github.com/COSIMA/MOM6-CICE6/blob/main/MOM_input): more MOM6 parameters
 - [`MOM_override`](https://github.com/COSIMA/MOM6-CICE6/blob/main/MOM_override): more MOM6 parameters
-- [`nuopc.runconfig`](https://github.com/COSIMA/MOM6-CICE6/blob/main/nuopc.runconfig): read by NUOPC [driver](https://github.com/search?q=repo%3AESCOMP%2FCMEPS+path%3Acesm/driver/+nuopc.runconfig&type=code); supplies driver-related parameters for model components
+- [`nuopc.runconfig`](https://github.com/COSIMA/MOM6-CICE6/blob/main/nuopc.runconfig): read by NUOPC [driver](https://github.com/search?q=repo%3AESCOMP%2FCMEPS+path%3Acesm/driver/+nuopc.runconfig&type=code); supplies driver-related parameters for model components; parameters documented [here](https://github.com/ESCOMP/CMEPS/blob/606eb397d4e66f8fa3417e7e8fd2b2b4b3c222b4/cime_config/namelist_definition_drv.xml)
 - [`nuopc.runseq`](https://github.com/COSIMA/MOM6-CICE6/blob/main/nuopc.runseq): read by NUOPC [driver](https://github.com/search?q=repo%3AESCOMP%2FCMEPS+path%3Acesm/driver/+nuopc.runseq&type=code); defines model component run sequence using [this syntax](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/NUOPC_refdoc/node4.html#SECTION000411300000000000000)
 
 ### Where to set parameters
