@@ -77,7 +77,7 @@ ALLCOMP_attributes::
 - coupling diagnostics
   - [`*budget*`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+budget&type=code) in `MED_attributes` in `nuopc.runconfig`
   - [`hist*`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+hist&type=code) in `MED_attributes` in `nuopc.runconfig`
-    - `histaux_*_flds` is either a colon-delimited list of fields to output, or [`all` to output everything](https://github.com/ESCOMP/CMEPS/blob/606eb397d4e66f8fa3417e7e8fd2b2b4b3c222b4/mediator/med_phases_history_mod.F90#L1105-L1143)
+    - `histaux_*_flds` is either a colon-delimited list of fields to output, or [`all` to output everything](https://github.com/ESCOMP/CMEPS/blob/606eb397d4e66f8fa3417e7e8fd2b2b4b3c222b4/mediator/med_phases_history_mod.F90#L1105-L1143); see [CMEPS field naming convention](https://escomp.github.io/CMEPS/versions/master/html/esmflds.html#field-naming-convention) to decode these
     - `grep hist archive/output000/log/med.log` will show you when data was written
 - verbosity in NUOPC log files (`archive/output*/log/*.log`)
   - [`Verbosity`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+Verbosity&type=code) in attributes for model components in `nuopc.runconfig`; can be `off`, `low`, `high`, `max` - see [here](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/NUOPC_refdoc/node3.html#SECTION00033000000000000000) - but doesn't seems to make any difference, perhaps due to [this issue](https://github.com/ESCOMP/CMEPS/issues/21).
