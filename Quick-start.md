@@ -15,6 +15,7 @@ git clone https://github.com/COSIMA/MOM6-CICE6.git
 cd COSIMA/MOM6-CICE6
 git checkout accessom3_exe
 ```
+It's best to do this somewhere in your `/home` directory, as this is [the only filesystem that's backed up](https://opus.nci.org.au/pages/viewpage.action?pageId=90308816).
 
 If you've compiled your own executable you'll need to edit the [`exe`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Aconfig.yaml+exe:&type=code) entry in `config.yaml` to point to it.
 
@@ -57,7 +58,7 @@ See the [payu documentation](http://payu.readthedocs.io/en/latest) for more info
 
 If the run fails, the `work` directory will be retained. You can find diagnostic messages in `access-om3.*`, `MOM6-CICE6.[oe]*`, `work/log/*`, `work/logfile*` and other files in `work`. You will need to do `payu sweep` to delete the `work` directory before you will be able to do another `payu run`. This will also save copies of the PBS logs into `archive/pbs_logs`.
 
-**WARNING** restarts are stored on `/scratch` (so will be deleted after 100 days). If you plan to continue your run in the future you'll need to store the necessary restarts somewhere safe. 
+**WARNING** restarts and outputs are stored on `/scratch` and will therefore [be deleted if unread for 100 days](https://opus.nci.org.au/pages/viewpage.action?pageId=156434436), so if you value them you should move them somewhere safer, e.g. `/g/data`. Note that `/home` is the only filesystem that is backed up, so your configuration should live there, but you probably won't have room for outputs and restarts. 
 
 ## Customising your experiment
 
