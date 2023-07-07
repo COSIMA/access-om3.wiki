@@ -55,7 +55,7 @@ The outputs from each run will be in numbered subdirectories in `archive`.
 Each run creates a `restart` directory in `archive` which is used as the initial condition for the next run. These restarts can accumulate and consume disk space, but only the most recent one is needed (unless you plan to restart a new experiment from an intermediate state). 
 See the [payu documentation](http://payu.readthedocs.io/en/latest) for more information.
 
-If the run is unsuccessful you can find output in `access-om3.err` and any output from the run will be in `work`. You will need to do `payu sweep` before you will be able to do another `payu run`.
+If the run fails, the `work` directory will be retained. You can find diagnostic messages in `access-om3.*`, `MOM6-CICE6.[oe]*`, `work/log/*`, `work/logfile*` and other files in `work`. You will need to do `payu sweep` to delete the `work` directory before you will be able to do another `payu run`. This will also save copies of the PBS logs into `archive/pbs_logs`.
 
 **WARNING** restarts are stored on `/scratch` (so will be deleted after 100 days). If you plan to continue your run in the future you'll need to store the necessary restarts somewhere safe. 
 
