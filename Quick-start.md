@@ -39,9 +39,14 @@ Check the status of the job (state 'Q'=waiting in queue, 'R'=running, 'E'=exitin
 uqstat -c
 ```
 
+While it's running, you can check the date it's up to with
+```
+grep currtime work/log/med.log
+```
+
 To kill the run early, do `qdel N`, where N is the job number (first column given by `uqstat`). If you kill the job (or it crashes), a `work` directory will be left behind after the job has disappeared from `uqstat` and you'll need to do `payu sweep` before you can run again.
 
-When your run has finished successfully, payu puts its output in `archive/output000`. payu also records a log of your experiment in the git history, including the identity of the inputs and executables used (see the files in `manifests`).
+When your run has finished successfully, payu puts its output in `archive/output000` and removes the `work` directory. payu also records a log of your experiment in the git history, including the identity of the inputs and executables used (see the files in `manifests`).
 
 To do another run, just type `payu run` again. Or to do (say) 10 runs, type `payu run -n 10` and they'll automatically be submitted one after the other.
 
