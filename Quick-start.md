@@ -24,7 +24,7 @@ If you've compiled your own executable you'll need to edit the [`exe`](https://g
 Running ACCESS-OM3 requires an updated `payu`, available from `analysis3-23.04` (currently `analysis3-unstable`) or later, and the executable requires some custom modules, so you need to do this before you can run (only needs to be done once per log in, or you can put this in your `~/.bash_profile` to do it automatically each login):
 ```
 module use /g/data/hh5/public/modules
-module use /g/data/ik11/spack/modules
+module use /g/data/ik11/spack/0.20.1/share/modules/linux-rocky8-cascadelake
 module load conda/analysis3-unstable
 ```
 
