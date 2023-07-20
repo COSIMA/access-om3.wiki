@@ -5,10 +5,6 @@ ACCESS-OM3 configurations are provided via these repositories. They all have pre
 - [MOM6-CICE6](https://github.com/COSIMA/MOM6-CICE6): 2-way coupled ocean and sea ice (no waves)
 - [CICE6-WW3](https://github.com/COSIMA/CICE6-WW3): 2-way coupled sea ice and waves (prescribed data ocean)
 
-These all have an `accessom3_exe` branch which uses the new access-om3 executables and is recommended.
-
-The `main` branches are older and use executables built from https://github.com/ACCESS-NRI/CESM - see [here](https://forum.access-hive.org.au/t/cesm-configurations-on-gadi-using-cime/115). They currently require membership of the `tm70` project **TODO: check!** - apply [here](https://my.nci.org.au/mancini/project/tm70) if needed.
-
 ## Overview of the CMEPS configurations
 
 The three CMEPS-coupled configurations have much in common. Here we provide a quick overview of the common features, using examples from [MOM6-CICE6](https://github.com/COSIMA/MOM6-CICE6).
@@ -105,6 +101,7 @@ ALLCOMP_attributes::
 
 
 # See also
-- ACCESS-NRI fork of CESM: https://github.com/ACCESS-NRI/CESM
+- ACCESS-NRI fork of CESM: https://github.com/ACCESS-NRI/CESM - see [here](https://forum.access-hive.org.au/t/cesm-configurations-on-gadi-using-cime/115)
 - MOM6 in CESM: https://github.com/ESCOMP/MOM_interface/wiki
 - Shuo Li's WW3-MOM6-SIS2 FMS-coupled model configuration https://github.com/shuoli-code/MOM6_WW3_SIS2_coupled
+
