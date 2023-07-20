@@ -1,9 +1,9 @@
 # CMEPS-coupled configurations
 
 ACCESS-OM3 configurations are provided via these repositories. They all have prescribed data atmosphere and runoff.
-- [MOM6-CICE6-WW3](https://github.com/COSIMA/MOM6-CICE6-WW3): 3-way coupled ocean, sea ice and waves
+- [MOM6-CICE6-WW3](https://github.com/COSIMA/MOM6-CICE6-WW3): 3-way coupled ocean, sea ice and waves **not currently working**
 - [MOM6-CICE6](https://github.com/COSIMA/MOM6-CICE6): 2-way coupled ocean and sea ice (no waves)
-- [CICE6-WW3](https://github.com/COSIMA/CICE6-WW3): 2-way coupled sea ice and waves (prescribed data ocean)
+- [CICE6-WW3](https://github.com/COSIMA/CICE6-WW3): 2-way coupled sea ice and waves (prescribed data ocean) **not currently working**
 
 ## Overview of the CMEPS configurations
 
