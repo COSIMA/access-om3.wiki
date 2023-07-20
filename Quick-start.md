@@ -9,7 +9,7 @@ However, if you want to make code changes you'll need to build access-om3 yourse
 
 There are several configurations available, [listed here](https://github.com/COSIMA/access-om3/wiki/Configurations).
 
-For example, to run the `MOM6-CICE6` configuration, first clone it (ideally somewhere in your `/home` directory, as this is [the only filesystem that's backed up](https://opus.nci.org.au/pages/viewpage.action?pageId=90308816):
+For example, to run the `MOM6-CICE6` configuration, first clone it (ideally somewhere in your `/home` directory, as this is [the only filesystem that's backed up](https://opus.nci.org.au/pages/viewpage.action?pageId=90308816)):
 ```
 git clone https://github.com/COSIMA/MOM6-CICE6.git
 cd MOM6-CICE6
