@@ -1,6 +1,6 @@
 We have [adopted the NUOPC driver from CESM](https://github.com/COSIMA/access-om3/discussions/13). 
 
-# Model initialisation
+# Component initialisation
 
 Model component initialisation strategy is specified through a combination of flags set in the `nuopc.runconfig` configuration file and the input parameter files for each component.
 
