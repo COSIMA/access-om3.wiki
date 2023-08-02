@@ -4,7 +4,7 @@ We have [adopted the NUOPC driver from CESM](https://github.com/COSIMA/access-om
 
 Model component initialisation strategy is specified through a combination of flags set in the `nuopc.runconfig` configuration file and the input parameter files for each component.
 
-The `start_type` parameter in the `ALLCOMP_attributes` section of `nuopc.runconfig` can be set to one of three values (note that the `access-om3` Payu driver automatically sets this parameter depending on whether the run is an initial or restart run):
+The [`start_type`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+start_type&type=code) parameter in the `ALLCOMP_attributes` section of `nuopc.runconfig` can be set to one of three values (note that the `access-om3` Payu driver automatically sets this parameter depending on whether the run is an initial or restart run):
 
 - `"startup"` specifying an initial run,
 - `"continue"` specifying a run starting from restart files,
