@@ -28,10 +28,10 @@ See [CICE6 NUOPC cap](https://github.com/ESCOMP/CICE/blob/34dc66707f6b691b1689bf
 
 `start_type` | Interaction with model parameters (from `ice_in`)
 :-- | :--
-`"startup"` | Sets parameter `runtype = "initial"`. The type of CICE startup can be further configured using `ice_in` - see [here](https://cice-consortium-cice.readthedocs.io/en/cice6.2.0/user_guide/ug_implementation.html#initialization-and-restarts).
+`"startup"` | Sets parameter `runtype = "initial"`. The type of CICE startup can be further configured using the `ice_ic` parameter in `ice_in` - see [here](https://cice-consortium-cice.readthedocs.io/en/cice6.2.0/user_guide/ug_implementation.html#initialization-and-restarts).
 `"continue"` / `"branch"` | Sets parameters `restart = .true.` , `runtype = "continue"` and `use_restart_time = .true.` so uses restart specified in file specified in parameter `pointer_file`.
 
-Note, users should let NUPOC set the `runtype` parameter. It should not be specified in `ice_in`.
+Note, users should let NUPOC set the `restart`, `runtype` and `use_restart_time` parameters. They should not be specified in `ice_in`.
 
 ## CDEPS components (DATM, DROF)
 See e.g. the [atm NUOPC cap](https://github.com/COSIMA/access-om3/blob/master/CDEPS/extra_sources/atm_comp_nuopc.F90#L641) and [here](https://github.com/ESCOMP/CMEPS/blob/98dcf46c8886104b95cddfd5b02588b3dd9f6722/cesm/driver/ensemble_driver.F90#L213) for details.
