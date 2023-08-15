@@ -47,6 +47,8 @@ Note, restarts are used for the CDEPS components in ACCESS-OM3 only for performa
 
 ## Coupling and driver time-step
 
+There's an overview of the NUOPC timekeeping design [here](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/NUOPC_refdoc/node3.html#SECTION00035000000000000000).
+
 The `nuopc.runseq` file specifies the run sequence of the configuration. The run sequence for current ACCESS-OM3 configurations comprises a single loop, with the coupling time-step [specified at the start of the loop](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runseq+content%3A%2F%40%5Cd%2B%2F&type=code) (this is the “timeStep” of the loop in NUOPC-speak).
 
 Note, that there are parameters [`{model_name}_cpl_dt`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Arunconfig+content%3Acpl_dt&type=code) set in the `CLOCK_attributes` section of `nuopc.runconfig`. The only place these are used in CMEPS is to set the driver time-step as the [minimum of these values](https://github.com/ESCOMP/CMEPS/blob/e951fdc348de50e9119026ba900b84761503ed69/cesm/driver/esm_time_mod.F90#L157). However from the [NUOPC documentation](https://earthsystemmodeling.org/docs/release/ESMF_8_0_1/NUOPC_refdoc/node4.html#SECTION000411300000000000000) and [CMEPS codebase](https://github.com/ESCOMP/CMEPS/blob/e951fdc348de50e9119026ba900b84761503ed69/mediator/med.F90#L11):
@@ -56,16 +58,18 @@ Note, that there are parameters [`{model_name}_cpl_dt`](https://github.com/searc
 
 So I think in our case, `{model_name}_cpl_dt` are unused and the driver time-step equals the coupling time-step set in `nuopc.runseq`. Certainly, changing these values seems to have no effect. However, I would feel more comfortable if I understood why `{model_name}_cpl_dt` are ever needed...
 
-## CICE time-steps
+## CICE6 time-steps
 
 The CICE thermodynamics time-step (`dt`) is set in the [CICE NUOPC cap](https://github.com/ESCOMP/CICE/blob/4cb296c4003014fe57d6d00f86868a78a532fc95/cicecore/drivers/nuopc/cmeps/ice_comp_nuopc.F90#L1227) to match the driver time-step, which [equals the coupling time-step](https://github.com/COSIMA/access-om3/wiki/NUOPC-driver/_edit#coupling-and-driver-time-step). Note that this is done **before** the CICE namelist file (`ice_in`) is read. Thus issues will occur if `dt` is set in `ice_in` but does not match the coupling time-step. It's therefore probably safest **not** to set `dt` in `ice_in`, although [other time-step related parameters](https://cice-consortium-cice.readthedocs.io/en/cice6.2.0/user_guide/ug_implementation.html#choosing-an-appropriate-time-step) can be set here.
 
-## MOM time-steps
+## MOM6 time-steps
 
-In MOM6 it is common to set at least 3 timesteps in the `MOM_input` file. In order of increasing length:
+MOM6 has 4 timesteps - see [here](https://youtu.be/JKMwd8VXYcU?t=383) and [here](https://youtu.be/JKMwd8VXYcU?t=2165) and [here](https://mom6.readthedocs.io/en/main/api/generated/pages/Timestep_Overview.html). From shortest to longest they are: barotropic, baroclinic (Lagrangian), tracer, and vertical remapping. Of these, it is common to set at least these 3 timesteps in the `MOM_input` file:
 
 - barotropic time-step (`DTBT`)
-- baroclinic time-step (`DT`) 
+- baroclinic time-step (`DT`) - often called "the" model timestep
 - tracer/thermodynamics time-step (`DT_THERM`)
+
+If set negative, `DTBT` is interpreted a fraction of the stability limit, so can be set independently of the model configuration (e.g. resolution). `DTBT_RESET_PERIOD` controls how often the stability limit is recalculated.
 
 It is possible to set `DT_THERM` longer than the coupling time-step, but not with [`DIABATIC_FIRST = True`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3AMOM_input+content%3ADIABATIC_FIRST&type=code), which is the case for the current ACCESS-OM3 configurations. So `DT_THERM` should be set equal to, or less than, the coupling time-step.
