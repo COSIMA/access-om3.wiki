@@ -39,7 +39,7 @@ uqstat -c
 
 While it's running, you can check the date it's up to with
 ```
-grep currtime work/log/med.log
+grep date work/log/med.log
 ```
 
 To kill the run early, do `qdel N`, where N is the job number (first column given by `uqstat`). If you kill the job (or it crashes), a `work` directory will be left behind after the job has disappeared from `uqstat` and you'll need to do `payu sweep` before you can run again.
