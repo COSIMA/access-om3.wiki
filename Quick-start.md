@@ -10,7 +10,7 @@ However, if you want to make code changes you'll need to build access-om3 yourse
 There are several configurations available as separate respositories, [listed here](https://github.com/COSIMA/access-om3/wiki/Configurations). These set the combination of model components (MOM6, CICE6, WW3) to be used. 
 The main branch within each of these repositories is just documentation. To get a working configuration you need to check out one of the branches with the resolution and forcing details you need. It's also best to work from a fork, so you can back up your work there.
 
-For example, to run a `MOM6-CICE6` configuration under RYF JRA55-do forcing:
+For example, to run a `MOM6-CICE6` configuration under RYF JRA55-do forcing (i.e. the `1deg_jra55do_ryf` branch):
 1. [fork](https://docs.github.com/en/get-started/quickstart/fork-a-repo) the repo https://github.com/COSIMA/MOM6-CICE6 on GitHub (if you haven't already)
 2. choose an experiment name, e.g. `my_1deg_jra55do_ryf_experiment_name`
 3. `cd` to somewhere in your `/home` directory (since this is [the only filesystem that's backed up](https://opus.nci.org.au/pages/viewpage.action?pageId=90308816))
