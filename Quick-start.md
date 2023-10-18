@@ -22,6 +22,12 @@ For example, to run a `MOM6-CICE6` configuration under RYF JRA55-do forcing (i.e
 
 If you've compiled your own executable you'll need to edit the [`exe`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Aconfig.yaml+exe:&type=code) entry in `config.yaml` to point to it.
 
+## Customising your experiment
+
+See the [Configurations](https://github.com/COSIMA/access-om3/wiki/Configurations) section to find out how to set various parameters.
+
+Before running, commit your changes with an informative message, e.g. `git commit -am "initial setup for experiment to test... bla bla"`
+
 ## Running
 
 Running ACCESS-OM3 requires an updated `payu`, available from `analysis3-23.07` (currently `analysis3-unstable`) or later. This requires membership of the `hh5` project - apply [here](https://my.nci.org.au/mancini/project/hh5) if needed. You then need to do the following before you can run (only needs to be done once per log in, or you can put this in your `~/.bash_profile` to do it automatically each login):
@@ -61,9 +67,3 @@ See the [payu documentation](http://payu.readthedocs.io/en/latest) for more info
 If the run fails, the `work` directory will be retained. You can find diagnostic messages in `access-om3.*`, `MOM6-CICE6.[oe]*`, `work/log/*`, `work/logfile*` and other files in `work`. You will need to do `payu sweep` to delete the `work` directory before you will be able to do another `payu run`. This will also save copies of the PBS logs into `archive/pbs_logs`.
 
 **WARNING** restarts and outputs are stored on `/scratch` and will therefore [be deleted if unread for 100 days](https://opus.nci.org.au/pages/viewpage.action?pageId=156434436), so if you value them you should move them somewhere safer, e.g. `/g/data`. Note that `/home` is the only filesystem that is backed up, so your configuration should live there, but you probably won't have room for outputs and restarts. 
-
-## Customising your experiment
-
-See the [Configurations](https://github.com/COSIMA/access-om3/wiki/Configurations) section to find out how to set various parameters.
-
-Before running, commit your changes with an informative message, e.g. `git commit -am "initial setup for experiment to test... bla bla"`
