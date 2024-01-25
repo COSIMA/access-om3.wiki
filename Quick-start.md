@@ -1,26 +1,25 @@
 ## Building `access-om3` executable (optional)
 
-It's easiest to use avoid building access-om3 by using a precompiled executable from
-`/g/data/ik11/inputs/access-om3/bin/`. This requires membership of the `ik11` project - apply [here](https://my.nci.org.au/mancini/project/ik11) if needed.
+You probably won't need to build the model yourself. ACCESS-OM3 configurations are already set up to use precompiled executables from the latest stable release. Precompiled executables from other [releases](https://github.com/COSIMA/access-om3/wiki/Releases) are also available.
 
-However, if you want to make code changes you'll need to build access-om3 yourself. See [here](https://github.com/COSIMA/access-om3/wiki/Building) to find out how.
+However, if you want to make code changes you'll need to [build access-om3](https://github.com/COSIMA/access-om3/wiki/Building) yourself.
 
-## Setting up a configuration
+
+## Downloading a configuration
 
 There are several configurations available as separate respositories, [listed here](https://github.com/COSIMA/access-om3/wiki/Configurations). These set the combination of model components (MOM6, CICE6, WW3) to be used. 
-The main branch within each of these repositories is just documentation. To get a working configuration you need to check out one of the branches with the resolution and forcing details you need. It's also best to work from a fork, so you can back up your work there.
+The main branch within each of these repositories is just documentation. To get a working configuration you need to check out one of the branches with the resolution and forcing details you need, as explained in the configuration README. It's also best to create your own fork and clone that, so you can back up your work there.
 
 For example, to run a `MOM6-CICE6` configuration under RYF JRA55-do forcing (i.e. the `1deg_jra55do_ryf` branch):
 1. [fork](https://docs.github.com/en/get-started/quickstart/fork-a-repo) the repo https://github.com/COSIMA/MOM6-CICE6 on GitHub (if you haven't already)
-2. choose an experiment name, e.g. `my_1deg_jra55do_ryf_experiment_name`
+2. choose a unique name for your experiment, e.g. `my_1deg_jra55do_ryf_experiment_name`
 3. `cd` to somewhere in your `/home` directory (since this is [the only filesystem that's backed up](https://opus.nci.org.au/pages/viewpage.action?pageId=90308816))
 4. clone the config from your fork: `git clone git@github.com:<username>/MOM6-CICE6.git my_1deg_jra55do_ryf_experiment_name` (where `<username>` is your GitHub user name)
 5. `cd my_1deg_jra55do_ryf_experiment_name`
 6. check out the branch of interest: `git checkout 1deg_jra55do_ryf`
-7. check out a new branch to store your run: `git checkout -b my_1deg_jra55do_ryf_experiment_name`
-8. edit `config.yaml` to change `runlog: false` to `runlog: true`
-
-If you've compiled your own executable you'll need to edit the [`exe`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Aconfig.yaml+exe:&type=code) entry in `config.yaml` to point to it.
+7. check out a new branch to store your run: `git checkout -b my_1deg_jra55do_ryf_experiment_name` so you can use git to easily see how your run configuration differs from the original
+8. edit `config.yaml` to change `runlog: false` to `runlog: true` so that your configuration settings will be recorded as the run proceeds.
+9. If you've compiled your own executable you'll also need to edit the [`exe`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Aconfig.yaml+exe:&type=code) entry in `config.yaml` to point to it.
 
 ## Customising your experiment
 

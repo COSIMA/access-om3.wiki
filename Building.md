@@ -1,4 +1,5 @@
-If you don't want to use a precompiled executable from `/g/data/ik11/inputs/access-om3/bin/`, you can build it yourself.
+If you don't want to use a precompiled executable from an [ACCESS-OM3 release](https://github.com/COSIMA/access-om3/releases), you can build it yourself.
+
 Building access-om3 requires membership of the `ik11` project - apply at https://my.nci.org.au/mancini/project/ik11 if needed.
 
 First clone access-om3 following the steps in the [README](https://github.com/COSIMA/access-om3#readme).
@@ -9,24 +10,16 @@ cd access-om3
 ```
 After a little while you'll get shiny new executables:
 ```
-bin/access-om3-CICE6-WW3-<hash>
-bin/access-om3-MOM6-CICE6-<hash>
-bin/access-om3-MOM6-CICE6-WW3-<hash>
-bin/access-om3-CICE6-WW3-Debug-<hash>
-bin/access-om3-MOM6-CICE6-Debug-<hash>
-bin/access-om3-MOM6-CICE6-WW3-Debug-<hash>
+Release/bin/access-om3-CICE6-WW3
+Release/bin/access-om3-MOM6-CICE6
+Release/bin/access-om3-MOM6-CICE6-WW3
+Debug/bin/access-om3-CICE6-WW3
+Debug/bin/access-om3-MOM6-CICE6
+Debug/bin/access-om3-MOM6-CICE6-WW3
 ```
-These are labelled by the included model components and the git hash of the access-om3 repository so you can identify the sources they were built with. If the executable names also have a `-modified` suffix, this indicates that there were untracked files or uncommitted changes. If this happens it's a good idea to commit the changes and re-build so the executable sources are identifiable from the name of each executable.
+The executables in `Releases` are optimised for production use. The `Debug` versions may be useful for getting more information on model crashes, but should not be used for production runs as they are much slower.
 
-The `-Debug` versions may be useful for getting more information on model crashes, but should not be used for production runs as they are much slower.
-
-### Customising the included components (if needed)
-
-`build.sh` invokes `cmake` in pairs. The first of each pair determines the included model components. By default the executable will have WW3, MOM6 and CICE enabled. If you'd like to change this, add the following to the first invocation of CMake in `build.sh`:
-```
--DENABLE_WW3=ON -DENABLE_MOM6=ON  -DENABLE_CICE=ON
-```
-and replace `ON` with `OFF` where required (note that the default is `ON` for all components). You'd probably also want to change the executable name to specify the components used.
+The executable names are labelled by the included model components. There are additional combinations of components which can be built by changing `OFF` to `ON` in [this section of `CMakeLists.txt`](https://github.com/COSIMA/access-om3/blob/6f9085f4c0832b719ea2ae5dc4630004c3db9263/CMakeLists.txt#L20-L26) and running `./build.sh` again.
 
 ### A note on dependencies
 
