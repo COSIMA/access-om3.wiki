@@ -63,6 +63,11 @@ ALLCOMP_attributes::
   - may need a `mem: 192GB` entry in `config.yaml` if you are using less than a full node
 - IO layout
   - entries in [`*_modelio`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+_modelio&type=code) sections in `nuopc.runconfig`
+  - for `pio_typename`. 
+     - Use `netcdf4p` for parallel IO. Don't use `netcdf4c` (deprecated) or `pnetcdf` (not included in dependencies).
+     - `netcdf` only uses one PE (`pio_root`) for IO. 
+  - MOM6 ignores these settings
+
 - case name
   - [`case_name`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+case_name&type=code) in `ALLCOMP_attributes` in `nuopc.runconfig`
 - grids
