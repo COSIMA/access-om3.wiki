@@ -27,9 +27,9 @@ The three CMEPS-coupled configurations have much in common. Here we provide a qu
 
 ### Where to set parameters
 - model executable
-  - [`exe`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Aconfig.yaml+exe:&type=code) in `config.yaml`. Pre-built executables are available in `/g/data/ik11/inputs/access-om3/bin/` or you can [build your own](https://github.com/COSIMA/access-om3/wiki/Building). Executable names indicate the available model components and the [git hash of the source code](https://github.com/COSIMA/access-om3/commits/) used. Avoid using the `Debug` versions for production runs as they are much slower.
+  - [`exe`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fconfig.yaml+exe:&type=code) in `config.yaml`. Pre-built executables are available in `/g/data/ik11/inputs/access-om3/bin/` or you can [build your own](https://github.com/COSIMA/access-om3/wiki/Building). Executable names indicate the available model components and the [git hash of the source code](https://github.com/COSIMA/access-om3/commits/) used. Avoid using the `Debug` versions for production runs as they are much slower.
 - active model components
-  - [`component_list`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+component_list&type=code) and entries in [`ALLCOMP_attributes`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+ALLCOMP_attributes&type=code) section in `nuopc.runconfig`, e.g.
+  - [`component_list`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fnuopc.runconfig+component_list&type=code) and entries in [`ALLCOMP_attributes`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fnuopc.runconfig+ALLCOMP_attributes&type=code) section in `nuopc.runconfig`, e.g.
 ```yaml
 component_list: MED ATM ICE OCN ROF
 ALLCOMP_attributes::
@@ -48,63 +48,63 @@ ALLCOMP_attributes::
   - [`fd.yaml`](https://github.com/COSIMA/MOM6-CICE6/blob/1deg_jra55do_ryf/fd.yaml): NUOPC [field dictionary](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/NUOPC_refdoc/node3.html#SECTION00032000000000000000) defines standard metadata for fields that may be available for import and/or export from model components; standard_names are used for [field pairing](https://earthsystemmodeling.org/docs/release/ESMF_8_4_2/NUOPC_refdoc/node3.html#SECTION00034200000000000000) during initialisation
   - the fields available to be imported/exported for coupling are determined by the NUOPC cap code for [MOM6](https://github.com/mom-ocean/MOM6/tree/main/config_src/drivers/nuopc_cap), [CICE6](https://github.com/ESCOMP/CICE/tree/main/cicecore/drivers/nuopc/cmeps), [WW3](https://github.com/ESCOMP/WW3/blob/dev/unified/model/src/wav_import_export.F90), [DATM](https://github.com/ESCOMP/CDEPS/tree/main/datm) and [DROF](https://github.com/ESCOMP/CDEPS/tree/main/drof) and recorded in the mediator log output file: `grep Advert archive/output000/log/med.log`
   - whether those fields are actually coupled is determined by the CMEPS mediator at run time (see [here](https://escomp.github.io/CMEPS/versions/master/html/esmflds.html)) and recorded in the mediator log output file: `grep -A 9 "Active coupling flags" archive/output000/log/med.log`
-  - also see [`wavice_coupling`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+wavice_coupling&type=code) in `nuopc.runconfig`
+  - also see [`wav_coupling_to_cice`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fnuopc.runconfig+wav_coupling_to_cice&type=code) in `nuopc.runconfig`
 - remapping/redistribution method
   - [`datm.streams.xml`](https://github.com/COSIMA/MOM6-CICE6/blob/1deg_jra55do_ryf/datm.streams.xml) and [`drof.streams.xml`](https://github.com/COSIMA/MOM6-CICE6/blob/1deg_jra55do_ryf/drof.streams.xml) specify `<mapalgo>bilinear</mapalgo>` but there are better options - see [here](https://escomp.github.io/CDEPS/versions/master/html/streams.html) and [here](http://earthsystemmodeling.org/docs/release/ESMF_8_3_1/ESMF_refdoc/node5.html#sec:regrid)
-  - [`rof2ocn_ice_rmapname`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+rof2ocn_ice_rmapname&type=code) and [`rof2ocn_liq_rmapname`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+rof2ocn_liq_rmapname&type=code) in `MED_attributes` in `nuopc.runconfig`
-  - [`*map*`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+map&type=code) in `MED_attributes` in `nuopc.runconfig`
-  - [`remapMethod`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runseq+remapMethod&type=code) in `nuopc.runseq`; options are `redist`, `bilinear` (the default), `patch`, `nearest_stod`, `nearest_dtos`, `conserve`. For strict bit-for-bit reproducibility `srcTermProcessing=1` and `termOrder=srcseq` are also required. See details [here](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/NUOPC_refdoc/node3.html#SECTION00034500000000000000) and [here](http://earthsystemmodeling.org/docs/release/ESMF_8_3_1/ESMF_refdoc/node5.html#sec:regrid) and [this detailed explanation](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/ESMF_refdoc/node5.html#RH:bfb).  
+  - [`rof2ocn_ice_rmapname`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fnuopc.runconfig+rof2ocn_ice_rmapname&type=code) and [`rof2ocn_liq_rmapname`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fnuopc.runconfig+rof2ocn_liq_rmapname&type=code) in `MED_attributes` in `nuopc.runconfig`
+  - [`*map*`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fnuopc.runconfig+map&type=code) in `MED_attributes` in `nuopc.runconfig`
+  - [`remapMethod`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fnuopc.runseq+remapMethod&type=code) in `nuopc.runseq`; options are `redist`, `bilinear` (the default), `patch`, `nearest_stod`, `nearest_dtos`, `conserve`. For strict bit-for-bit reproducibility `srcTermProcessing=1` and `termOrder=srcseq` are also required. See details [here](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/NUOPC_refdoc/node3.html#SECTION00034500000000000000) and [here](http://earthsystemmodeling.org/docs/release/ESMF_8_3_1/ESMF_refdoc/node5.html#sec:regrid) and [this detailed explanation](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/ESMF_refdoc/node5.html#RH:bfb).  
   - The remapping method used for each field is recorded in the mediator log output file: `grep '^ mapping' archive/output000/log/med.log`; see [here](https://escomp.github.io/CMEPS/versions/master/html/esmflds.html) for how to decode this
 - time interpolation of coupled fields
   - specified via `tintalgo` in [`datm.streams.xml`](https://github.com/COSIMA/MOM6-CICE6/blob/1deg_jra55do_ryf/datm.streams.xml) and [`drof.streams.xml`](https://github.com/COSIMA/MOM6-CICE6/blob/1deg_jra55do_ryf/drof.streams.xml) - see [here](https://escomp.github.io/CDEPS/versions/master/html/streams.html#data-model-stream-input) for options
 - Processor layout - see [here](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/NUOPC_refdoc/node3.html#SECTION00037000000000000000)
-  - entries in [`PELAYOUT_attributes`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+PELAYOUT_attributes&type=code) section in `nuopc.runconfig`
+  - entries in [`PELAYOUT_attributes`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fnuopc.runconfig+PELAYOUT_attributes&type=code) section in `nuopc.runconfig`
   - may need to adjust `max_blocks` in `ice_in`
   - may need a `mem: 192GB` entry in `config.yaml` if you are using less than a full node
 - IO layout
-  - entries in [`*_modelio`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+_modelio&type=code) sections in `nuopc.runconfig`
+  - entries in [`*_modelio`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fnuopc.runconfig+_modelio&type=code) sections in `nuopc.runconfig`
   - for `pio_typename`. 
      - Use `netcdf4p` for parallel IO. Don't use `netcdf4c` (deprecated) or `pnetcdf` (not included in dependencies).
      - `netcdf` only uses one PE (`pio_root`) for IO. 
   - MOM6 ignores these settings
 
 - case name
-  - [`case_name`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+case_name&type=code) in `ALLCOMP_attributes` in `nuopc.runconfig`
+  - [`case_name`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fnuopc.runconfig+case_name&type=code) in `ALLCOMP_attributes` in `nuopc.runconfig`
 - grids
-  - [`mesh_atm`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+mesh_atm&type=code), [`mesh_ice`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+mesh_ice&type=code), [`mesh_ocn`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+mesh_ocn&type=code) in `ALLCOMP_attributes` in `nuopc.runconfig`
-  - [`mesh_rof`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+mesh_rof&type=code) in `ROF_attributes` in `nuopc.runconfig`
-  - grid dimensions [`*_nx`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+_nx&type=code), [`*_ny`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+_ny&type=code) in `MED_attributes` in `nuopc.runconfig`
+  - [`mesh_atm`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fnuopc.runconfig+mesh_atm&type=code), [`mesh_ice`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fnuopc.runconfig+mesh_ice&type=code), [`mesh_ocn`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fnuopc.runconfig+mesh_ocn&type=code) in `ALLCOMP_attributes` in `nuopc.runconfig`
+  - [`mesh_rof`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fnuopc.runconfig+mesh_rof&type=code) in `ROF_attributes` in `nuopc.runconfig`
+  - grid dimensions [`*_nx`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fnuopc.runconfig+_nx&type=code), [`*_ny`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fnuopc.runconfig+_ny&type=code) in `MED_attributes` in `nuopc.runconfig`
 - coupling diagnostics
-  - [`*budget*`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+budget&type=code) in `MED_attributes` in `nuopc.runconfig`
-  - [`hist*`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+hist&type=code) in `MED_attributes` in `nuopc.runconfig`
+  - [`*budget*`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fnuopc.runconfig+budget&type=code) in `MED_attributes` in `nuopc.runconfig`
+  - [`hist*`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fnuopc.runconfig+hist&type=code) in `MED_attributes` in `nuopc.runconfig`
     - `histaux_*_flds` is either a colon-delimited list of fields to output, or [`all` to output everything](https://github.com/ESCOMP/CMEPS/blob/606eb397d4e66f8fa3417e7e8fd2b2b4b3c222b4/mediator/med_phases_history_mod.F90#L1105-L1143); see [CMEPS field naming convention](https://escomp.github.io/CMEPS/versions/master/html/esmflds.html#field-naming-convention) to decode these
     - `grep hist archive/output000/log/med.log` will show you when data was written
 - verbosity in NUOPC log files (`archive/output*/log/*.log`)
-  - [`Verbosity`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+Verbosity&type=code) in attributes for model components in `nuopc.runconfig`; can be `off`, `low`, `high`, `max` - see [here](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/NUOPC_refdoc/node3.html#SECTION00033000000000000000) - but doesn't seems to make any difference, perhaps due to [this issue](https://github.com/ESCOMP/CMEPS/issues/21).
+  - [`Verbosity`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fnuopc.runconfig+Verbosity&type=code) in attributes for model components in `nuopc.runconfig`; can be `off`, `low`, `high`, `max` - see [here](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/NUOPC_refdoc/node3.html#SECTION00033000000000000000) - but doesn't seems to make any difference, perhaps due to [this issue](https://github.com/ESCOMP/CMEPS/issues/21).
 - calendar
-  - [`calendar`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+calendar&type=code) in `CLOCK_attributes` in `nuopc.runconfig`; can be either [`NO_LEAP` or `GREGORIAN`](https://github.com/search?q=repo%3AESCOMP%2FCMEPS+path%3Acesm%2Fdriver%2F+NO_LEAP+GREGORIAN&type=code)
+  - [`calendar`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fnuopc.runconfig+calendar&type=code) in `CLOCK_attributes` in `nuopc.runconfig`; can be either [`NO_LEAP` or `GREGORIAN`](https://github.com/search?q=repo%3AESCOMP%2FCMEPS+path%3Acesm%2Fdriver%2F+NO_LEAP+GREGORIAN&type=code)
   - also set `use_leap_years = .true.` in `ice_in` for Gregorian calendar 
 - start date
-  - [`start_ymd`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+start_ymd&type=code) in `CLOCK_attributes` in `nuopc.runconfig`; 
+  - [`start_ymd`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fnuopc.runconfig+start_ymd&type=code) in `CLOCK_attributes` in `nuopc.runconfig`; 
 - run length
-    - [`stop_n`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+stop_n&type=code) and [`stop_option`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+stop_option&type=code) in `CLOCK_attributes` in `nuopc.runconfig`; available units for `stop_option` are listed [here](https://escomp.github.io/CMEPS/versions/master/html/generic.html)
+    - [`stop_n`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fnuopc.runconfig+stop_n&type=code) and [`stop_option`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fnuopc.runconfig+stop_option&type=code) in `CLOCK_attributes` in `nuopc.runconfig`; available units for `stop_option` are listed [here](https://escomp.github.io/CMEPS/versions/master/html/generic.html)
 - restart frequency
-    - [`restart_n`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+restart_n&type=code) and [`restart_option`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+restart_option&type=code) in `CLOCK_attributes` in `nuopc.runconfig`; available units for `restart_option` are listed [here](https://escomp.github.io/CMEPS/versions/master/html/generic.html)
+    - [`restart_n`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fnuopc.runconfig+restart_n&type=code) and [`restart_option`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fnuopc.runconfig+restart_option&type=code) in `CLOCK_attributes` in `nuopc.runconfig`; available units for `restart_option` are listed [here](https://escomp.github.io/CMEPS/versions/master/html/generic.html)
 - timesteps - see [here](https://github.com/COSIMA/access-om3/wiki/NUOPC-driver#time-steps) and [here](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/NUOPC_refdoc/node3.html#SECTION00035000000000000000)
   - coupling timesteps
-    - [`*_cpl_dt`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+_cpl_dt&type=code) in `CLOCK_attributes` in `nuopc.runconfig`
+    - [`*_cpl_dt`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fnuopc.runconfig+_cpl_dt&type=code) in `CLOCK_attributes` in `nuopc.runconfig`
     - [`nuopc.runseq`](https://github.com/COSIMA/MOM6-CICE6/blob/1deg_jra55do_ryf/nuopc.runseq)
   - MOM6 timestepping
     - There are 4 timesteps. From shortest to longest they are: barotropic, baroclinic (Lagrangian), tracer, vertical remapping - see [here](https://youtu.be/JKMwd8VXYcU?t=383) and [here](https://youtu.be/JKMwd8VXYcU?t=2165) and [here](https://mom6.readthedocs.io/en/main/api/generated/pages/Timestep_Overview.html)
 - walltime limit
-  - [`walltime`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Aconfig.yaml+walltime:&type=code) in `config.yaml`
+  - [`walltime`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fconfig.yaml+walltime:&type=code) in `config.yaml`
 - number of ensemble members
-  - [`ninst`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Anuopc.runconfig+ninst&type=code) in `PELAYOUT_attributes` in `nuopc.runconfig`
+  - [`ninst`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fnuopc.runconfig+ninst&type=code) in `PELAYOUT_attributes` in `nuopc.runconfig`
 - forcing data
   - atmospheric forcing
-    - [`datm.streams.xml`](https://github.com/COSIMA/MOM6-CICE6/blob/1deg_jra55do_ryf/datm.streams.xml) sets individual file paths relative to [this entry](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Aconfig.yaml+"datm+JRA+stream"&type=code) in the `input` section of [`config.yaml`](https://github.com/COSIMA/MOM6-CICE6/blob/1deg_jra55do_ryf/config.yaml); see [DATM](https://escomp.github.io/CDEPS/versions/master/html/datm.html) and [streams](https://escomp.github.io/CDEPS/versions/master/html/streams.html) docs
+    - [`datm.streams.xml`](https://github.com/COSIMA/MOM6-CICE6/blob/1deg_jra55do_ryf/datm.streams.xml) sets individual file paths relative to [this entry](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fconfig.yaml+"datm+and+drof"&type=code) in the `input` section of [`config.yaml`](https://github.com/COSIMA/MOM6-CICE6/blob/1deg_jra55do_ryf/config.yaml); see [DATM](https://escomp.github.io/CDEPS/versions/master/html/datm.html) and [streams](https://escomp.github.io/CDEPS/versions/master/html/streams.html) docs
   - runoff
-    - [`drof.streams.xml`](https://github.com/COSIMA/MOM6-CICE6/blob/1deg_jra55do_ryf/drof.streams.xml) sets individual file paths relative to [this entry](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Aconfig.yaml+"drof+stream"&type=code) in the `input` section of [`config.yaml`](https://github.com/COSIMA/MOM6-CICE6/blob/1deg_jra55do_ryf/config.yaml); see [DROF](https://escomp.github.io/CDEPS/versions/master/html/drof.html) and [streams](https://escomp.github.io/CDEPS/versions/master/html/streams.html) docs
+    - [`drof.streams.xml`](https://github.com/COSIMA/MOM6-CICE6/blob/1deg_jra55do_ryf/drof.streams.xml) sets individual file paths relative to [this entry](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fconfig.yaml+"datm+and+drof"&type=code) in the `input` section of [`config.yaml`](https://github.com/COSIMA/MOM6-CICE6/blob/1deg_jra55do_ryf/config.yaml); see [DROF](https://escomp.github.io/CDEPS/versions/master/html/drof.html) and [streams](https://escomp.github.io/CDEPS/versions/master/html/streams.html) docs
 
 
 # See also
