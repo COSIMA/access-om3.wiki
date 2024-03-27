@@ -28,7 +28,7 @@ See [CICE6 NUOPC cap](https://github.com/ESCOMP/CICE/blob/34dc66707f6b691b1689bf
 
 `start_type` | Interaction with model parameters (from `ice_in`)
 :-- | :--
-`"startup"` | Sets parameter `runtype = "initial"`. The type of CICE startup can be further configured using the `ice_ic` parameter in `ice_in` - see [here](https://cice-consortium-cice.readthedocs.io/en/cice6.2.0/user_guide/ug_implementation.html#initialization-and-restarts).
+`"startup"` | Sets parameter `runtype = "initial"`. The type of CICE startup can be further configured using the `ice_ic` parameter in `ice_in` - see [here](https://cice-consortium-cice.readthedocs.io/en/cice6.5.0/user_guide/ug_implementation.html#initialization-and-restarts).
 `"continue"` / `"branch"` | Sets parameters `restart = .true.` , `runtype = "continue"` and `use_restart_time = .true.` so uses restart specified in file specified in parameter `pointer_file`.
 
 Note, users should let NUOPC set the `restart`, `runtype` and `use_restart_time` parameters. They should not be specified in `ice_in`.
@@ -60,7 +60,7 @@ So I think in our case, `{model_name}_cpl_dt` are unused and the driver time-ste
 
 ## CICE6 time-steps
 
-The CICE thermodynamics time-step (`dt`) is set in the [CICE NUOPC cap](https://github.com/ESCOMP/CICE/blob/4cb296c4003014fe57d6d00f86868a78a532fc95/cicecore/drivers/nuopc/cmeps/ice_comp_nuopc.F90#L1227) to match the driver time-step, which [equals the coupling time-step](https://github.com/COSIMA/access-om3/wiki/NUOPC-driver/_edit#coupling-and-driver-time-step). Note that this is done **before** the CICE namelist file (`ice_in`) is read. Thus issues will occur if `dt` is set in `ice_in` but does not match the coupling time-step. It's therefore probably safest **not** to set `dt` in `ice_in`, although [other time-step related parameters](https://cice-consortium-cice.readthedocs.io/en/cice6.2.0/user_guide/ug_implementation.html#choosing-an-appropriate-time-step) can be set here.
+The CICE thermodynamics time-step (`dt`) is set in the [CICE NUOPC cap](https://github.com/ESCOMP/CICE/blob/4cb296c4003014fe57d6d00f86868a78a532fc95/cicecore/drivers/nuopc/cmeps/ice_comp_nuopc.F90#L1227) to match the driver time-step, which [equals the coupling time-step](https://github.com/COSIMA/access-om3/wiki/NUOPC-driver/#coupling-and-driver-time-step). Note that this is done **before** the CICE namelist file (`ice_in`) is read. Thus issues will occur if `dt` is set in `ice_in` but does not match the coupling time-step. It's therefore probably safest **not** to set `dt` in `ice_in`, although [other time-step related parameters](https://cice-consortium-cice.readthedocs.io/en/cice6.5.0/user_guide/ug_implementation.html#choosing-an-appropriate-time-step) can be set here.
 
 ## MOM6 time-steps
 

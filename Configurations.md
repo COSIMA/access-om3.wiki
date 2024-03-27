@@ -90,12 +90,17 @@ ALLCOMP_attributes::
     - [`stop_n`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fnuopc.runconfig+stop_n&type=code) and [`stop_option`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fnuopc.runconfig+stop_option&type=code) in `CLOCK_attributes` in `nuopc.runconfig`; available units for `stop_option` are listed [here](https://escomp.github.io/CMEPS/versions/master/html/generic.html)
 - restart frequency
     - [`restart_n`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fnuopc.runconfig+restart_n&type=code) and [`restart_option`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fnuopc.runconfig+restart_option&type=code) in `CLOCK_attributes` in `nuopc.runconfig`; available units for `restart_option` are listed [here](https://escomp.github.io/CMEPS/versions/master/html/generic.html)
-- timesteps - see [here](https://github.com/COSIMA/access-om3/wiki/NUOPC-driver#time-steps) and [here](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/NUOPC_refdoc/node3.html#SECTION00035000000000000000)
-  - coupling timesteps
+- timesteps - there is a complex set of interrelated timesteps - see [here](https://github.com/COSIMA/access-om3/wiki/NUOPC-driver#time-steps) and [here](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/NUOPC_refdoc/node3.html#SECTION00035000000000000000) to understand how they interact
+  - coupling and driver timesteps - see [here](https://github.com/COSIMA/access-om3/wiki/NUOPC-driver#coupling-and-driver-time-step)
     - [`*_cpl_dt`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fnuopc.runconfig+_cpl_dt&type=code) in `CLOCK_attributes` in `nuopc.runconfig`
     - [`nuopc.runseq`](https://github.com/COSIMA/MOM6-CICE6/blob/1deg_jra55do_ryf/nuopc.runseq)
-  - MOM6 timestepping
+  - MOM6 timestepping - see [here](https://github.com/COSIMA/access-om3/wiki/NUOPC-driver#mom6-time-steps)
     - There are 4 timesteps. From shortest to longest they are: barotropic, baroclinic (Lagrangian), tracer, vertical remapping - see [here](https://youtu.be/JKMwd8VXYcU?t=383) and [here](https://youtu.be/JKMwd8VXYcU?t=2165) and [here](https://mom6.readthedocs.io/en/main/api/generated/pages/Timestep_Overview.html)
+  - CICE6 timestepping - see [here](https://github.com/COSIMA/access-om3/wiki/NUOPC-driver#cice6-time-steps)
+    - There are 3 timesteps. From shortest to longest they are elastic, dynamic and thermodynamic - see [here](https://cice-consortium-cice.readthedocs.io/en/cice6.5.0/user_guide/ug_implementation.html#choosing-an-appropriate-time-step)
+    - The thermodynamic timestep is determined by the coupling (and driver) timestep (so _`dt` should **not** be explicitly set in `ice_in`_ - see [here](https://github.com/COSIMA/access-om3/wiki/NUOPC-driver#cice6-time-steps))
+    - [`ndtd`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fice_in+ndtd&type=code) in `ice_in` sets the number of dynamic timesteps in each thermodynamic timestep; increasing this can resolve "bad departure points" CFL errors
+    - [`ndte`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fice_in+ndte&type=code) in `ice_in` sets the number of elastic timesteps in each dynamic timestep if the classic EVP or EAP method is used ([`kdyn`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fice_in+kdyn&type=code) = 1 or 2, [`revised_evp`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fice_in+revised_evp&type=code) = false)
 - walltime limit
   - [`walltime`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fconfig.yaml+walltime:&type=code) in `config.yaml`
 - number of ensemble members
