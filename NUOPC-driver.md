@@ -45,6 +45,8 @@ Note, restarts are used for the CDEPS components in ACCESS-OM3 only for performa
 
 # Time-steps
 
+Also see timestepping section [here](https://github.com/COSIMA/access-om3/wiki/Configurations#where-to-set-parameters).
+
 ## Coupling and driver time-step
 
 There's an overview of the NUOPC timekeeping design [here](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/NUOPC_refdoc/node3.html#SECTION00035000000000000000).
