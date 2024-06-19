@@ -2,7 +2,7 @@
 
 There are several [ACCESS-OM3 releases](https://github.com/COSIMA/access-om3/releases) available.
 
-Precompiled executables of these are available as spack packages in
+Precompiled executables of these are available via spack packages in
 ```
 /g/data/ik11/spack/*/modules/access-om3
 ```
