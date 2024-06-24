@@ -2,7 +2,7 @@
 - [MOM6 homepage](https://www.gfdl.noaa.gov/mom-ocean-model/)
 - [MOM6 wiki](https://github.com/NOAA-GFDL/MOM6-examples/wiki)
 - [MOM6 documentation](https://mom6.readthedocs.io/en/main/)
-- [MOM6 tutorial videos](https://www.youtube.com/playlist?list=PLSFgpwBxzbi6DjQncwB6xId6zIR-G17p2) and and older [overview of MOM6 numerics](https://www.youtube.com/watch?v=dsWFlShvFZo)
+- [MOM6 tutorial videos](https://www.youtube.com/playlist?list=PLSFgpwBxzbi6DjQncwB6xId6zIR-G17p2) and an older [overview of MOM6 numerics](https://www.youtube.com/watch?v=dsWFlShvFZo)
 - [MOM6 discussion forum](https://bb.cgd.ucar.edu/cesm/forums/mom6.148/)
 
 ## Related projects
