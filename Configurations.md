@@ -66,7 +66,7 @@ ALLCOMP_attributes::
   - for `pio_typename`. 
      - Use `netcdf4p` for parallel IO. Don't use `netcdf4c` (deprecated) or `pnetcdf` (not included in dependencies).
      - `netcdf` only uses one PE (`pio_root`) for IO. 
-  - MOM6 ignores these settings
+  - MOM6 uses FMS for IO and doesn't use the settings in the `OCN_modelio` section. Instead, IO settings can be configured in the `fms2_io_nml` namelist group in `input.nml`
 
 - case name
   - [`case_name`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fnuopc.runconfig+case_name&type=code) in `ALLCOMP_attributes` in `nuopc.runconfig`
