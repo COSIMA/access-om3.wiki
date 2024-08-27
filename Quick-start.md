@@ -34,10 +34,10 @@ Before running, commit your changes with an informative message, e.g. `git commi
 
 ## Running
 
-Running ACCESS-OM3 requires an updated `payu`, available from `analysis3-23.07` (currently `analysis3-unstable`) or later. This requires membership of the `hh5` project - apply [here](https://my.nci.org.au/mancini/project/hh5) if needed. You then need to do the following before you can run (only needs to be done once per log in, or you can put this in your `~/.bash_profile` to do it automatically each login):
+Running ACCESS-OM3 requires an updated `payu`, available from the `vk83` project - apply [here](https://my.nci.org.au/mancini/project/vk83) if you're not yet a member. You then need to do the following before you can run (only needs to be done once per log in, or you can put this in your `~/.bash_profile` to do it automatically each login):
 ```
-module use /g/data/hh5/public/modules
-module load conda/analysis3-unstable
+module use /g/data/vk83/modules
+module load payu/1.1.5
 ```
 
 Now you're ready to run:
