@@ -27,8 +27,8 @@ metadata:
 9. If you've compiled your own executable you'll also need to edit the [`exe`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fconfig.yaml+exe:&type=code) entry in `config.yaml` to point to it.
 
 ## Customising your experiment
-
-See the [Configurations](https://github.com/COSIMA/access-om3/wiki/Configurations) section to find out how to set various parameters.
+You may want change the run length. This is determined by [`stop_n`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+stop_n&type=code) and [`stop_option`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+stop_option&type=code) in `CLOCK_attributes` in `nuopc.runconfig`; available units for `stop_option` are listed [here](https://escomp.github.io/CMEPS/versions/master/html/generic.html).
+See the [Configurations](https://github.com/COSIMA/access-om3/wiki/Configurations) section to find out how to set other parameters.
 
 Before running, commit your changes with an informative message, e.g. `git commit -am "initial setup for experiment to test... bla bla"`
 
