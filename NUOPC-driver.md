@@ -1,10 +1,10 @@
-We have [adopted the NUOPC driver from CESM](https://github.com/COSIMA/access-om3/discussions/13). 
+We have [adopted the NUOPC driver from CESM](https://github.com/COSIMA/access-om3/discussions/13).
 
 # Component initialisation
 
-Model component initialisation strategy is specified through a combination of flags set in the [`nuopc.runconfig`](https://github.com/COSIMA/MOM6-CICE6/blob/1deg_jra55do_ryf/nuopc.runconfig) configuration file and the input parameter files for each component.
+Model component initialisation strategy is specified through a combination of flags set in the [`nuopc.runconfig`](https://github.com/ACCESS-NRI/access-om3-configs/blob/1deg_jra55do_ryf/nuopc.runconfig) configuration file and the input parameter files for each component.
 
-The [`start_type`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fnuopc.runconfig+start_type&type=code) parameter in the `ALLCOMP_attributes` section of `nuopc.runconfig` can be set to one of three values (note that the `access-om3` Payu driver automatically sets this parameter depending on whether the run is an initial or restart run):
+The [`start_type`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+start_type&type=code) parameter in the `ALLCOMP_attributes` section of `nuopc.runconfig` can be set to one of three values (note that the `access-om3` Payu driver automatically sets this parameter depending on whether the run is an initial or restart run):
 
 - `"startup"` specifying an initial run,
 - `"continue"` specifying a run starting from restart files,
@@ -34,7 +34,7 @@ See [CICE6 NUOPC cap](https://github.com/ESCOMP/CICE/blob/34dc66707f6b691b1689bf
 Note, users should let NUOPC set the `restart`, `runtype` and `use_restart_time` parameters. They should not be specified in `ice_in`.
 
 ## CDEPS components (DATM, DROF)
-See e.g. the [atm NUOPC cap](https://github.com/COSIMA/access-om3/blob/master/CDEPS/extra_sources/atm_comp_nuopc.F90#L641) and [here](https://github.com/ESCOMP/CMEPS/blob/98dcf46c8886104b95cddfd5b02588b3dd9f6722/cesm/driver/ensemble_driver.F90#L213) for details.
+See e.g. the [atm NUOPC cap](https://github.com/ESCOMP/CDEPS/blob/3c70fc852aac65ea46c79d727b42d30d97a4a0e0/datm/atm_comp_nuopc.F90) and [patch](https://github.com/COSIMA/access-om3/blob/main/CDEPS/patches/atm_comp_nuopc.F90.patch), and [here](https://github.com/ESCOMP/CMEPS/blob/98dcf46c8886104b95cddfd5b02588b3dd9f6722/cesm/driver/ensemble_driver.F90#L213) for details.
 
 `start_type` | Interaction with model parameters (from `d{model_name}_in`)
 :-- | :--
@@ -51,12 +51,11 @@ Also see timestepping section [here](https://github.com/COSIMA/access-om3/wiki/C
 
 There's an overview of the NUOPC timekeeping design [here](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/NUOPC_refdoc/node3.html#SECTION00035000000000000000).
 
-The `nuopc.runseq` file specifies the run sequence of the configuration. The run sequence for current ACCESS-OM3 configurations comprises a single loop, with the coupling time-step [specified at the start of the loop](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fnuopc.runseq+content%3A%2F%40%5Cd%2B%2F&type=code) (this is the “timeStep” of the loop in NUOPC-speak).
+The `nuopc.runseq` file specifies the run sequence of the configuration. The run sequence for current ACCESS-OM3 configurations comprises a single loop, with the coupling time-step [specified at the start of the loop](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runseq+content%3A%2F%40%5Cd%2B%2F&type=code) (this is the “timeStep” of the loop in NUOPC-speak).
 
-Note, that there are parameters [`{model_name}_cpl_dt`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Frunconfig+content%3Acpl_dt&type=code) set in the `CLOCK_attributes` section of `nuopc.runconfig`. The only place these are used in CMEPS is to set the driver time-step as the [minimum of these values](https://github.com/ESCOMP/CMEPS/blob/e951fdc348de50e9119026ba900b84761503ed69/cesm/driver/esm_time_mod.F90#L157). However from the [NUOPC documentation](https://earthsystemmodeling.org/docs/release/ESMF_8_0_1/NUOPC_refdoc/node4.html#SECTION000411300000000000000) and [CMEPS codebase](https://github.com/ESCOMP/CMEPS/blob/e951fdc348de50e9119026ba900b84761503ed69/mediator/med.F90#L11):
+Note, that there are parameters [`{model_name}_cpl_dt`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Frunconfig+content%3Acpl_dt&type=code) set in the `CLOCK_attributes` section of `nuopc.runconfig`. The only place these are used in CMEPS is to set the driver time-step as the [minimum of these values](https://github.com/ESCOMP/CMEPS/blob/e951fdc348de50e9119026ba900b84761503ed69/cesm/driver/esm_time_mod.F90#L157). However from the [NUOPC documentation](https://earthsystemmodeling.org/docs/release/ESMF_8_0_1/NUOPC_refdoc/node4.html#SECTION000411300000000000000) and [CMEPS codebase](https://github.com/ESCOMP/CMEPS/blob/e951fdc348de50e9119026ba900b84761503ed69/mediator/med.F90#L11):
 
 > Each time loop has its own associated clock object. NUOPC manages these clock objects, i.e. their creation and destruction, as well as startTime, endTime, timeStep adjustments during the execution. The outer most time loop of the run sequence is a special case. It uses the driver clock itself. If a single outer most loop is defined in the run sequence provided by freeFormat, this loop becomes the driver loop level  directly. Therefore, setting the timeStep or runDuration for the outer most time loop results modifying the driver clock itself. However, for cases with concatenated loops on the upper level of  the run sequence in freeFormat, a single outer loop is added automatically during ingestion, and the driver clock is used for this loop instead.
-> 
 
 So I think in our case, `{model_name}_cpl_dt` are unused and the driver time-step equals the coupling time-step set in `nuopc.runseq`. Certainly, changing these values seems to have no effect. However, I would feel more comfortable if I understood why `{model_name}_cpl_dt` are ever needed...
 
@@ -74,4 +73,4 @@ MOM6 has 4 timesteps - see [here](https://youtu.be/JKMwd8VXYcU?t=383) and [here]
 
 If set negative, `DTBT` is interpreted a fraction of the stability limit, so can be set independently of the model configuration (e.g. resolution). `DTBT_RESET_PERIOD` controls how often the stability limit is recalculated.
 
-It is possible to set `DT_THERM` longer than the coupling time-step, but not with [`DIABATIC_FIRST = True`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2FMOM_input+content%3ADIABATIC_FIRST&type=code), which is the case for the current ACCESS-OM3 configurations. So `DT_THERM` should be set equal to, or less than, the coupling time-step.
+It is possible to set `DT_THERM` longer than the coupling time-step, but not with [`DIABATIC_FIRST = True`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2FMOM_input+content%3ADIABATIC_FIRST&type=code), which is the case for the current ACCESS-OM3 configurations. So `DT_THERM` should be set equal to, or less than, the coupling time-step.

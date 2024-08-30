@@ -44,7 +44,7 @@ ln -sf /g/data/ik11/inputs/GEBCO_2022/GEBCO_2022.nc
 topogtools gen_topo -i GEBCO_2022.nc -o topog_new.nc --hgrid ocean_hgrid.nc --tripolar --longitude-offset -100
 
 # Fill cells that have a sea area fraction smaller than 0.5:
-topogtools fill_fraction -i topog_new.nc -o topog_new_fillfraction.nc  --fraction 0.5  
+topogtools fill_fraction -i topog_new.nc -o topog_new_fillfraction.nc  --fraction 0.5
 
 # Remove seas:
 topogtools deseas -i topog_new_fillfraction.nc -o topog_new_fillfraction_deseas.nc

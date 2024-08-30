@@ -23,7 +23,7 @@ git submodule update --recursive
 
 ### CMake update
 
-Quite often the changes to the component's sources will include addition and/or removal of files. When this happens, the CMake build system also need to be updated accordingly. The sources are listed in the `CMakeLists.txt` files that one can find in each component subdirectory. For example, in the case of WW3, that's the WW3/CMakeLists.txt` (not `WW3/WW3/CMakeLists.txt`!). 
+Quite often the changes to the component's sources will include addition and/or removal of files. When this happens, the CMake build system also need to be updated accordingly. The sources are listed in the `CMakeLists.txt` files that one can find in each component subdirectory. For example, in the case of WW3, that's the WW3/CMakeLists.txt` (not `WW3/WW3/CMakeLists.txt`!).
 
 At this point, it might also happen that some patches are not necessary anymore and they will throw an error when building the code. If this happens, one needs to update the corresponding patch. If no patch at all is needed after the update, the corresponding patch should be removed from the git repository:
 ```console

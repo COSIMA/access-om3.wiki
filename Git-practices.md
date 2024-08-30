@@ -1,4 +1,4 @@
-ACCESS-OM2 standard configurations are maintained in separate GitHub repos (e.g. [01deg_jra55_ryf](https://github.com/COSIMA/01deg_jra55_ryf)). For ACCESS-OM3, configurations that utilize the same model components are maintained as separate branches in one repo. For example, all ACCESS-OM3 MOM6-CICE6 configurations will be branches in the [MOM6-CICE6 repo](https://github.com/COSIMA/MOM6-CICE6). This simplifies the syncing of changes across related configurations. In order to maintain clean and intuitive branch structure, the following practices should be followed:
+ACCESS-OM3 configurations that utilize the same model components are maintained as separate branches in one repo. For example, all ACCESS-OM3 MOM6-CICE6 configurations are branches in the [`access-om3-configs` repo](https://github.com/ACCESS-NRI/access-om3-configs). This simplifies the syncing of changes across related configurations. In order to maintain clean and intuitive branch structure, the following practices should be followed:
 
 # Configuration branch naming
 Each configuration branch name should include as minimum the following: `{nominal_resolution}deg_{forcing_data}_{forcing_method}` - e.g. `01deg_jra55_ryf`. Additional required information can be appended if relevant, e.g. whether the configuration includes biogeochemistry.
@@ -11,7 +11,7 @@ Prior to a release, configuration branches should be synchronised by cherry-pick
 ```
 !cherry-pick <hash_1> <hash_2> ... <hash_n> into <branch_1> <branch_2> ... <branch_n>
 ```
-See https://github.com/COSIMA/MOM6-CICE6/pull/90.
+See https://github.com/ACCESS-NRI/access-om3-configs/pull/90.
 
 # Production runs
 Production runs should be forked as separate repos, and the git runlog enabled.

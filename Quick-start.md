@@ -7,14 +7,14 @@ However, if you want to make code changes you'll need to [build access-om3](http
 
 ## Downloading a configuration
 
-There are several configurations available as separate respositories, [listed here](https://github.com/COSIMA/access-om3/wiki/Configurations). These set the combination of model components (MOM6, CICE6, WW3) to be used. 
-The main branch within each of these repositories is just documentation. To get a working configuration you need to check out one of the branches with the resolution and forcing details you need, as explained in the configuration README. It's also best to create your own fork and clone that, so you can back up your work there.
+Configurations that use the same combination of model components (MOM6, CICE6 and/or WW3) are stored as separate branches in a single repository, as [listed here](https://github.com/COSIMA/access-om3/wiki/Configurations).
+The main branch within each of these repositories is just documentation. To get a working configuration you need to check out one of the branches with the resolution and forcing details you need, as explained in the README of the configuration repo. It's also best to create your own fork and clone that, so you can back up your work there.
 
 For example, to run a `MOM6-CICE6` configuration under RYF JRA55-do forcing (i.e. the `1deg_jra55do_ryf` branch):
-1. [fork](https://docs.github.com/en/get-started/quickstart/fork-a-repo) the repo https://github.com/COSIMA/MOM6-CICE6 on GitHub (if you haven't already)
+1. [fork](https://docs.github.com/en/get-started/quickstart/fork-a-repo) the repo https://github.com/ACCESS-NRI/access-om3-configs on GitHub (if you haven't already), unchecking the "Copy the main branch only" box so you get all the configuration branches
 2. choose a unique name for your experiment, e.g. `my_1deg_jra55do_ryf_experiment_name`
-3. `cd` to somewhere in your `/home` directory (since this is [the only filesystem that's backed up](https://opus.nci.org.au/pages/viewpage.action?pageId=90308816))
-4. clone the config from your fork: `git clone git@github.com:<username>/MOM6-CICE6.git my_1deg_jra55do_ryf_experiment_name` (where `<username>` is your GitHub user name)
+3. `cd` to somewhere in your `/home` directory on Gadi (since this is [the only filesystem that's backed up](https://opus.nci.org.au/pages/viewpage.action?pageId=90308816))
+4. clone the config from your fork: `git clone git@github.com:<username>/access-om3-configs.git my_1deg_jra55do_ryf_experiment_name` (where `<username>` is your GitHub user name)
 5. `cd my_1deg_jra55do_ryf_experiment_name`
 6. check out the branch of interest: `git checkout 1deg_jra55do_ryf`
 7. check out a new branch to store your run: `git checkout -b my_1deg_jra55do_ryf_experiment_name` so you can use git to easily see how your run configuration differs from the original
@@ -24,7 +24,7 @@ runlog: true
 metadata:
   enable: true
 ```
-9. If you've compiled your own executable you'll also need to edit the [`exe`](https://github.com/search?q=repo%3ACOSIMA%2FMOM6-CICE6+path%3Adoc%2Fconfig.yaml+exe:&type=code) entry in `config.yaml` to point to it.
+9. If you've compiled your own executable you'll also need to edit the [`exe`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fconfig.yaml+exe:&type=code) entry in `config.yaml` to point to it.
 
 ## Customising your experiment
 
@@ -65,9 +65,10 @@ To do another run, just type `payu run` again. Or to do (say) 10 runs, type `pay
 
 The outputs from each run will be in numbered subdirectories in `archive`.
 
-Each run creates a `restart` directory in `archive` which is used as the initial condition for the next run. These restarts can accumulate and consume disk space, but only the most recent one is needed (unless you plan to restart a new experiment from an intermediate state). 
+Each run creates a `restart` directory in `archive` which is used as the initial condition for the next run. These restarts can accumulate and consume disk space, but only the most recent one is needed (unless you plan to restart a new experiment from an intermediate state).
 See the [payu documentation](http://payu.readthedocs.io/en/latest) for more information.
 
 If the run fails, the `work` directory will be retained. You can find diagnostic messages in `access-om3.*`, `MOM6-CICE6.[oe]*`, `work/log/*`, `work/logfile*` and other files in `work`. You will need to do `payu sweep` to delete the `work` directory before you will be able to do another `payu run`. This will also save copies of the PBS logs into `archive/pbs_logs`.
 
-**WARNING** restarts and outputs are stored on `/scratch` and will therefore [be deleted if unread for 100 days](https://opus.nci.org.au/pages/viewpage.action?pageId=156434436), so if you value them you should move them somewhere safer, e.g. `/g/data`. Note that `/home` is the only filesystem that is backed up, so your configuration should live there, but you probably won't have room for outputs and restarts. 
+**WARNING** restarts and outputs are stored on `/scratch` and will therefore [be deleted if unread for 100 days](https://opus.nci.org.au/pages/viewpage.action?pageId=156434436), so if you value them you should move them somewhere safer, e.g. `/g/data`. Note that `/home` is the only filesystem that is backed up, so your configuration should live there, but you probably won't have room for outputs and restarts.
+If you put a [`sync`](https://payu.readthedocs.io/en/latest/config.html#postprocessing) section in `config.yaml`, payu will automatically copy your files to a safe location you specify.
