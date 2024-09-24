@@ -31,4 +31,6 @@ ACCESS-OM3 has several dependencies which are unavailable from NCI, so we supply
 
 ## For developers
 
-Spack-based build instructions are here: https://github.com/COSIMA/spack-config
+Spack-based build instructions are here: https://github.com/ACCESS-NRI/ACCESS-OM2/blob/main/DEVELOPERS.md and the spack environment is at https://github.com/accESS-NRI/access-om3
+
+To produce release and release-prototypes, raise a PR with the changes on https://github.com/accESS-NRI/access-om3. This will deploy at github workflow to automatically build the requested model binary.
