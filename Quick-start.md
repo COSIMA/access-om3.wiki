@@ -16,7 +16,7 @@ For example, to run a `MOM6-CICE6` configuration under RYF JRA55-do forcing (i.e
 3. `cd` to somewhere in your `/home` directory on Gadi (since this is [the only filesystem that's backed up](https://opus.nci.org.au/pages/viewpage.action?pageId=90308816))
 4. clone the config from your fork: `git clone git@github.com:<username>/access-om3-configs.git my_1deg_jra55do_ryf_experiment_name` (where `<username>` is your GitHub user name)
 5. `cd my_1deg_jra55do_ryf_experiment_name`
-6. check out the branch of interest: `git checkout 1deg_jra55do_ryf`
+6. check out the branch of interest: `git checkout dev-1deg_jra55do_ryf`
 7. check out a new branch to store your run: `git checkout -b my_1deg_jra55do_ryf_experiment_name` so you can use git to easily see how your run configuration differs from the original
 8. edit `config.yaml` to set the following flags. These will record your configuration settings in the git history as the run proceeds, and also generate a unique identifier for your experiment.
 ```yaml
