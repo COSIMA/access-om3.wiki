@@ -49,6 +49,10 @@ This uses the [payu](https://github.com/payu-org/payu) workflow management tool 
 
 Check the status of the job (state 'Q'=waiting in queue, 'R'=running, 'E'=exiting, 'H'=held) with
 ```
+#this is needed for uqstat to be available 
+module use /g/data/hh5/public/modules
+module load nci-scripts
+
 uqstat -c
 ```
 
