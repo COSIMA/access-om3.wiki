@@ -11,3 +11,4 @@ We draw on experience from our other MOM6 projects, e.g.
 - MOM6 regional configuration generator https://github.com/COSIMA/mom6-regional
 - our MOM6 PanAntarctic regional configuration https://github.com/COSIMA/mom6-panan
 - our MOM6 EAC regional configuration https://github.com/COSIMA/mom6-eac
+- Claire Yung's ice shelf tools https://github.com/claireyung/mom6-panAn-iceshelf-tools
