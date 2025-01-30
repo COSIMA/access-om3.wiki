@@ -29,7 +29,7 @@ The three CMEPS-coupled configurations have much in common. Here we provide a qu
 #### Model executable
   - [`exe`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fconfig.yaml+exe:&type=code) in `config.yaml`. Pre-built executables are available in `/g/data/ik11/inputs/access-om3/bin/` or you can [build your own](https://github.com/COSIMA/access-om3/wiki/Building). Executable names indicate the available model components and the [git hash of the source code](https://github.com/COSIMA/access-om3/commits/) used. Avoid using the `Debug` versions for production runs as they are much slower.
 #### Coupling
-- active model components
+- **active model components**
   - [`component_list`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+component_list&type=code) and entries in [`ALLCOMP_attributes`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+ALLCOMP_attributes&type=code) section in `nuopc.runconfig`, e.g.
 ```yaml
 component_list: MED ATM ICE OCN ROF
@@ -44,7 +44,7 @@ ALLCOMP_attributes::
      WAV_model = swav  # no wave model (stub)
      ...
 ```
-- components and fields to couple
+- **components and fields to couple**
   - See the coupling architecture [here](./Architecture.md)
   - Coupling is [negotiated between model components during initialization](https://earthsystemmodeling.org/nuopc/) of a model run. See [here](https://escomp.github.io/CMEPS/versions/master/html/esmflds.html): "_CMEPS advertises all possible fields that can be imported to and exported by the mediator for the target coupled system. Not all of these fields will be connected to the various components. The connections will be determined by what the components advertise in their respective advertise phase._"
   - [`fd.yaml`](https://github.com/ACCESS-NRI/access-om3-configs/blob/1deg_jra55do_ryf/fd.yaml): NUOPC [field dictionary](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/NUOPC_refdoc/node3.html#SECTION00032000000000000000) defines standard metadata for fields that may be available for import and/or export from model components; standard_names are used for [field pairing](https://earthsystemmodeling.org/docs/release/ESMF_8_4_2/NUOPC_refdoc/node3.html#SECTION00034200000000000000) during initialisation
@@ -53,13 +53,13 @@ ALLCOMP_attributes::
     - the coupling between components is recorded in the mediator log output file: `grep -A 9 "Active coupling flags" archive/output000/log/med.log`
     - the mediator log output file also lists the individual fields that are coupled and where the coupled fluxes are calculated: `grep '^ mapping' archive/output000/log/med.log`; see [here](https://escomp.github.io/CMEPS/versions/master/html/esmflds.html) for how to decode this
   - also see [`wav_coupling_to_cice`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+wav_coupling_to_cice&type=code) in `nuopc.runconfig`
-- remapping/redistribution method for coupled fields
+- **remapping/redistribution method for coupled fields**
   - The remapping method used for each field is recorded in the mediator log output file: `grep '^ mapping' archive/output000/log/med.log`; see [here](https://escomp.github.io/CMEPS/versions/master/html/esmflds.html) for how to decode this
   - [`datm.streams.xml`](https://github.com/ACCESS-NRI/access-om3-configs/blob/1deg_jra55do_ryf/datm.streams.xml) and [`drof.streams.xml`](https://github.com/ACCESS-NRI/access-om3-configs/blob/1deg_jra55do_ryf/drof.streams.xml) specify `<mapalgo>bilinear</mapalgo>` but there are better options - see [here](https://escomp.github.io/CDEPS/versions/master/html/streams.html) and [here](http://earthsystemmodeling.org/docs/release/ESMF_8_3_1/ESMF_refdoc/node5.html#sec:regrid)
   - [`rof2ocn_ice_rmapname`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+rof2ocn_ice_rmapname&type=code) and [`rof2ocn_liq_rmapname`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+rof2ocn_liq_rmapname&type=code) in `MED_attributes` in `nuopc.runconfig`
   - [`*map*`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+map&type=code) in `MED_attributes` in `nuopc.runconfig`
   - [`remapMethod`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runseq+remapMethod&type=code) in `nuopc.runseq`; options are `redist`, `bilinear` (the default), `patch`, `nearest_stod`, `nearest_dtos`, `conserve`. For strict bit-for-bit reproducibility `srcTermProcessing=1` and `termOrder=srcseq` are also required. See details [here](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/NUOPC_refdoc/node3.html#SECTION00034500000000000000) and [here](http://earthsystemmodeling.org/docs/release/ESMF_8_3_1/ESMF_refdoc/node5.html#sec:regrid) and [this detailed explanation](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/ESMF_refdoc/node5.html#RH:bfb).
-- time interpolation of coupled fields
+- **time interpolation of coupled fields**
   - specified via `tintalgo` in [`datm.streams.xml`](https://github.com/ACCESS-NRI/access-om3-configs/blob/1deg_jra55do_ryf/datm.streams.xml) and [`drof.streams.xml`](https://github.com/ACCESS-NRI/access-om3-configs/blob/1deg_jra55do_ryf/drof.streams.xml) - see [here](https://escomp.github.io/CDEPS/versions/master/html/streams.html#data-model-stream-input) for options
 #### Processor layout - see [here](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/NUOPC_refdoc/node3.html#SECTION00037000000000000000)
   - entries in [`PELAYOUT_attributes`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+PELAYOUT_attributes&type=code) section in `nuopc.runconfig`
