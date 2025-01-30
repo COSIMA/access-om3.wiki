@@ -26,9 +26,10 @@ The three CMEPS-coupled configurations have much in common. Here we provide a qu
 - [`nuopc.runseq`](https://github.com/ACCESS-NRI/access-om3-configs/blob/1deg_jra55do_ryf/nuopc.runseq): read by NUOPC [driver](https://github.com/search?q=repo%3AESCOMP%2FCMEPS+path%3Acesm/driver/+nuopc.runseq&type=code); defines model component run sequence using [this syntax](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/NUOPC_refdoc/node4.html#SECTION000411300000000000000)
 
 ### Where to set parameters
-- model executable
+#### model executable
   - [`exe`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fconfig.yaml+exe:&type=code) in `config.yaml`. Pre-built executables are available in `/g/data/ik11/inputs/access-om3/bin/` or you can [build your own](https://github.com/COSIMA/access-om3/wiki/Building). Executable names indicate the available model components and the [git hash of the source code](https://github.com/COSIMA/access-om3/commits/) used. Avoid using the `Debug` versions for production runs as they are much slower.
-- active model components
+#### coupling
+##### active model components
   - [`component_list`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+component_list&type=code) and entries in [`ALLCOMP_attributes`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+ALLCOMP_attributes&type=code) section in `nuopc.runconfig`, e.g.
 ```yaml
 component_list: MED ATM ICE OCN ROF
@@ -43,57 +44,61 @@ ALLCOMP_attributes::
      WAV_model = swav  # no wave model (stub)
      ...
 ```
-- fields to couple
-  - Coupling is [negotiated between model components during initialization](https://earthsystemmodeling.org/nuopc/) of a model run. See [here](https://escomp.github.io/CMEPS/versions/master/html/esmflds.html): "CMEPS advertises all possible fields that can be imported to and exported by the mediator for the target coupled system. Not all of these fields will be connected to the various components. The connections will be determined by what the components advertise in their respective advertise phase."
+##### components and fields to couple
+  - See the coupling architecture [here](./Architecture.md)
+  - Coupling is [negotiated between model components during initialization](https://earthsystemmodeling.org/nuopc/) of a model run. See [here](https://escomp.github.io/CMEPS/versions/master/html/esmflds.html): "_CMEPS advertises all possible fields that can be imported to and exported by the mediator for the target coupled system. Not all of these fields will be connected to the various components. The connections will be determined by what the components advertise in their respective advertise phase._"
   - [`fd.yaml`](https://github.com/ACCESS-NRI/access-om3-configs/blob/1deg_jra55do_ryf/fd.yaml): NUOPC [field dictionary](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/NUOPC_refdoc/node3.html#SECTION00032000000000000000) defines standard metadata for fields that may be available for import and/or export from model components; standard_names are used for [field pairing](https://earthsystemmodeling.org/docs/release/ESMF_8_4_2/NUOPC_refdoc/node3.html#SECTION00034200000000000000) during initialisation
   - the fields available to be imported/exported for coupling are determined by the NUOPC cap code for [MOM6](https://github.com/mom-ocean/MOM6/tree/main/config_src/drivers/nuopc_cap), [CICE6](https://github.com/ESCOMP/CICE/tree/main/cicecore/drivers/nuopc/cmeps), [WW3](https://github.com/ESCOMP/WW3/blob/dev/unified/model/src/wav_import_export.F90), [DATM](https://github.com/ESCOMP/CDEPS/tree/main/datm) and [DROF](https://github.com/ESCOMP/CDEPS/tree/main/drof) and recorded in the mediator log output file: `grep Advert archive/output000/log/med.log`
-  - whether those fields are actually coupled is determined by the CMEPS mediator at run time (see [here](https://escomp.github.io/CMEPS/versions/master/html/esmflds.html)) and recorded in the mediator log output file: `grep -A 9 "Active coupling flags" archive/output000/log/med.log`
+  - whether those fields are actually coupled is determined by the CMEPS mediator at run time (see [here](https://escomp.github.io/CMEPS/versions/master/html/esmflds.html)).
+    - the coupling between components is recorded in the mediator log output file: `grep -A 9 "Active coupling flags" archive/output000/log/med.log`
+    - the mediator log output file also lists the individual fields that are coupled and where the coupled fluxes are calculated: `grep '^ mapping' archive/output000/log/med.log`; see [here](https://escomp.github.io/CMEPS/versions/master/html/esmflds.html) for how to decode this
   - also see [`wav_coupling_to_cice`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+wav_coupling_to_cice&type=code) in `nuopc.runconfig`
-- remapping/redistribution method
+##### remapping/redistribution method for coupled fields
+  - The remapping method used for each field is recorded in the mediator log output file: `grep '^ mapping' archive/output000/log/med.log`; see [here](https://escomp.github.io/CMEPS/versions/master/html/esmflds.html) for how to decode this
   - [`datm.streams.xml`](https://github.com/ACCESS-NRI/access-om3-configs/blob/1deg_jra55do_ryf/datm.streams.xml) and [`drof.streams.xml`](https://github.com/ACCESS-NRI/access-om3-configs/blob/1deg_jra55do_ryf/drof.streams.xml) specify `<mapalgo>bilinear</mapalgo>` but there are better options - see [here](https://escomp.github.io/CDEPS/versions/master/html/streams.html) and [here](http://earthsystemmodeling.org/docs/release/ESMF_8_3_1/ESMF_refdoc/node5.html#sec:regrid)
   - [`rof2ocn_ice_rmapname`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+rof2ocn_ice_rmapname&type=code) and [`rof2ocn_liq_rmapname`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+rof2ocn_liq_rmapname&type=code) in `MED_attributes` in `nuopc.runconfig`
   - [`*map*`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+map&type=code) in `MED_attributes` in `nuopc.runconfig`
   - [`remapMethod`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runseq+remapMethod&type=code) in `nuopc.runseq`; options are `redist`, `bilinear` (the default), `patch`, `nearest_stod`, `nearest_dtos`, `conserve`. For strict bit-for-bit reproducibility `srcTermProcessing=1` and `termOrder=srcseq` are also required. See details [here](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/NUOPC_refdoc/node3.html#SECTION00034500000000000000) and [here](http://earthsystemmodeling.org/docs/release/ESMF_8_3_1/ESMF_refdoc/node5.html#sec:regrid) and [this detailed explanation](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/ESMF_refdoc/node5.html#RH:bfb).
-  - The remapping method used for each field is recorded in the mediator log output file: `grep '^ mapping' archive/output000/log/med.log`; see [here](https://escomp.github.io/CMEPS/versions/master/html/esmflds.html) for how to decode this
-- time interpolation of coupled fields
+##### time interpolation of coupled fields
   - specified via `tintalgo` in [`datm.streams.xml`](https://github.com/ACCESS-NRI/access-om3-configs/blob/1deg_jra55do_ryf/datm.streams.xml) and [`drof.streams.xml`](https://github.com/ACCESS-NRI/access-om3-configs/blob/1deg_jra55do_ryf/drof.streams.xml) - see [here](https://escomp.github.io/CDEPS/versions/master/html/streams.html#data-model-stream-input) for options
-- Processor layout - see [here](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/NUOPC_refdoc/node3.html#SECTION00037000000000000000)
+#### Processor layout - see [here](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/NUOPC_refdoc/node3.html#SECTION00037000000000000000)
   - entries in [`PELAYOUT_attributes`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+PELAYOUT_attributes&type=code) section in `nuopc.runconfig`
   - may need to adjust `max_blocks` in `ice_in`
   - may need a `mem: 192GB` entry in `config.yaml` if you are using less than a full node
-- IO layout
+#### IO layout
   - entries in [`*_modelio`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+_modelio&type=code) sections in `nuopc.runconfig`
   - for `pio_typename`.
      - Use `netcdf4p` for parallel IO. Don't use `netcdf4c` (deprecated) or `pnetcdf` (not included in dependencies).
      - `netcdf` only uses one PE (`pio_root`) for IO
   - MOM6 uses FMS for IO and doesn't use the settings in the `OCN_modelio` section. Instead, IO settings can be configured in the `fms2_io_nml` namelist group in `input.nml`
 
-- case name
+#### case name
   - [`case_name`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+case_name&type=code) in `ALLCOMP_attributes` in `nuopc.runconfig`
-- grids
+#### grids
   - [`mesh_atm`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+mesh_atm&type=code), [`mesh_ice`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+mesh_ice&type=code), [`mesh_ocn`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+mesh_ocn&type=code) in `ALLCOMP_attributes` in `nuopc.runconfig`
   - [`mesh_rof`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+mesh_rof&type=code) in `ROF_attributes` in `nuopc.runconfig`
   - grid dimensions [`*_nx`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+_nx&type=code), [`*_ny`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+_ny&type=code) in `MED_attributes` in `nuopc.runconfig`
-- coupling diagnostics
+#### coupling diagnostics
   - [`*budget*`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+budget&type=code) in `MED_attributes` in `nuopc.runconfig`
   - [`hist*`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+hist&type=code) in `MED_attributes` in `nuopc.runconfig`
     - `histaux_*_flds` is either a colon-delimited list of fields to output, or [`all` to output everything](https://github.com/ESCOMP/CMEPS/blob/606eb397d4e66f8fa3417e7e8fd2b2b4b3c222b4/mediator/med_phases_history_mod.F90#L1105-L1143); see [CMEPS field naming convention](https://escomp.github.io/CMEPS/versions/master/html/esmflds.html#field-naming-convention) to decode these
     - `grep hist archive/output000/log/med.log` will show you when data was written
-- verbosity in NUOPC log files (`archive/output*/log/*.log`)
+#### verbosity in NUOPC log files (`archive/output*/log/*.log`)
   - [`Verbosity`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+Verbosity&type=code) in attributes for model components in `nuopc.runconfig`; can be `off`, `low`, `high`, `max` - see [here](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/NUOPC_refdoc/node3.html#SECTION00033000000000000000) - but doesn't seems to make any difference, perhaps due to [this issue](https://github.com/ESCOMP/CMEPS/issues/21).
-- calendar
+#### calendar
   - [`calendar`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+calendar&type=code) in `CLOCK_attributes` in `nuopc.runconfig`; can be either [`NO_LEAP` or `GREGORIAN`](https://github.com/search?q=repo%3AESCOMP%2FCMEPS+path%3Acesm%2Fdriver%2F+NO_LEAP+GREGORIAN&type=code)
   - also set `use_leap_years = .true.` in `ice_in` for Gregorian calendar
-- start date
-  - [`start_ymd`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+start_ymd&type=code) in `CLOCK_attributes` in `nuopc.runconfig`;
-- run length
-    - [`stop_n`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+stop_n&type=code) and [`stop_option`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+stop_option&type=code) in `CLOCK_attributes` in `nuopc.runconfig`; available units for `stop_option` are listed [here](https://escomp.github.io/CMEPS/versions/master/html/generic.html)
-- run sequence
-    - The order which components are run is specified in [`nuopc.runseq`](https://github.com/ACCESS-NRI/access-om3-configs/blob/main/doc/nuopc.runseq). The order also impacts whether components run sequentially or in parallel. Normally we specify CICE and MOM to run in subsequent lines in `nuopc.runseq`, and as long as they are [on different processors](https://github.com/ACCESS-NRI/access-om3-configs/blob/0d0a5f16a14781c7c7e5bcacf91707fc9a3cc64b/doc/nuopc.runconfig#L47-L59), they run in parallel as these steps do not depend on each other.
-    - To run MOM before CICE, specify all OCN related steps in the nuopc.runseq before all ICE related steps (see example [here](https://github.com/anton-seaice/om3_025_cgrid_expts/blob/075a5f730ab9c6e49d0c4571e517db86081230a3/ocn_icn_serial/nuopc.runseq)). This will be very slow and resource inefficient and is for testing / debugging only. It does reduce the coupling related lag in stress between the sea-ice and ocean (see [Morrison 2024 slides](https://usclivar.org/sites/default/files/presentations/2024/morrison-theresa-oceanmodel-CP.pdf)
-- restart frequency
-    - [`restart_n`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+restart_n&type=code) and [`restart_option`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+restart_option&type=code) in `CLOCK_attributes` in `nuopc.runconfig`; available units for `restart_option` are listed [here](https://escomp.github.io/CMEPS/versions/master/html/generic.html)
-- timesteps - there is a complex set of interrelated timesteps - see [here](https://github.com/COSIMA/access-om3/wiki/NUOPC-driver#time-steps) and [here](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/NUOPC_refdoc/node3.html#SECTION00035000000000000000) to understand how they interact
+#### start date
+  - [`start_ymd`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+start_ymd&type=code) in `CLOCK_attributes` in `nuopc.runconfig`
+#### run length
+  - [`stop_n`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+stop_n&type=code) and [`stop_option`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+stop_option&type=code) in `CLOCK_attributes` in `nuopc.runconfig`; available units for `stop_option` are listed [here](https://escomp.github.io/CMEPS/versions/master/html/generic.html)
+#### run sequence
+  - The order which components are run is specified in [`nuopc.runseq`](https://github.com/ACCESS-NRI/access-om3-configs/blob/main/doc/nuopc.runseq). The order also impacts whether components run sequentially or in parallel. Normally we specify CICE and MOM to run in subsequent lines in `nuopc.runseq`, and as long as they are [on different processors](https://github.com/ACCESS-NRI/access-om3-configs/blob/0d0a5f16a14781c7c7e5bcacf91707fc9a3cc64b/doc/nuopc.runconfig#L47-L59), they run in parallel as these steps do not depend on each other.
+  - To run MOM before CICE, specify all OCN related steps in the nuopc.runseq before all ICE related steps (see example [here](https://github.com/anton-seaice/om3_025_cgrid_expts/blob/075a5f730ab9c6e49d0c4571e517db86081230a3/ocn_icn_serial/nuopc.runseq)). This will be very slow and resource inefficient and is for testing / debugging only. It does reduce the coupling related lag in stress between the sea-ice and ocean (see [Morrison 2024 slides](https://usclivar.org/sites/default/files/presentations/2024/morrison-theresa-oceanmodel-CP.pdf)
+#### restart frequency
+  - [`restart_n`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+restart_n&type=code) and [`restart_option`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+restart_option&type=code) in `CLOCK_attributes` in `nuopc.runconfig`; available units for `restart_option` are listed [here](https://escomp.github.io/CMEPS/versions/master/html/generic.html)
+#### timesteps
+  - there is a complex set of interrelated timesteps - see [here](https://github.com/COSIMA/access-om3/wiki/NUOPC-driver#time-steps) and [here](https://earthsystemmodeling.org/docs/release/ESMF_8_3_1/NUOPC_refdoc/node3.html#SECTION00035000000000000000) to understand how they interact
   - coupling and driver timesteps - see [here](https://github.com/COSIMA/access-om3/wiki/NUOPC-driver#coupling-and-driver-time-step)
     - [`*_cpl_dt`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+_cpl_dt&type=code) in `CLOCK_attributes` in `nuopc.runconfig`
     - [`nuopc.runseq`](https://github.com/ACCESS-NRI/access-om3-configs/blob/1deg_jra55do_ryf/nuopc.runseq)
@@ -104,11 +109,12 @@ ALLCOMP_attributes::
     - The thermodynamic timestep is determined by the coupling (and driver) timestep (so _`dt` should **not** be explicitly set in `ice_in`_ - see [here](https://github.com/COSIMA/access-om3/wiki/NUOPC-driver#cice6-time-steps))
     - [`ndtd`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fice_in+ndtd&type=code) in `ice_in` sets the number of dynamic timesteps in each thermodynamic timestep; increasing this can resolve "bad departure points" CFL errors
     - [`ndte`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fice_in+ndte&type=code) in `ice_in` sets the number of elastic timesteps in each dynamic timestep if the classic EVP or EAP method is used ([`kdyn`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fice_in+kdyn&type=code) = 1 or 2, [`revised_evp`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fice_in+revised_evp&type=code) = false)
-- walltime limit
+#### walltime limit
   - [`walltime`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fconfig.yaml+walltime:&type=code) in `config.yaml`
-- number of ensemble members
+#### number of ensemble members
   - [`ninst`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fnuopc.runconfig+ninst&type=code) in `PELAYOUT_attributes` in `nuopc.runconfig`
-- forcing data
+#### forcing data
+  - see the [Forcing](./Forcing-data-models.md) page
   - atmospheric forcing
     - [`datm.streams.xml`](https://github.com/ACCESS-NRI/access-om3-configs/blob/1deg_jra55do_ryf/datm.streams.xml) sets individual file paths relative to [this entry](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fconfig.yaml+"datm+and+drof"&type=code) in the `input` section of [`config.yaml`](https://github.com/ACCESS-NRI/access-om3-configs/blob/1deg_jra55do_ryf/config.yaml); see [DATM](https://escomp.github.io/CDEPS/versions/master/html/datm.html) and [streams](https://escomp.github.io/CDEPS/versions/master/html/streams.html) docs
   - runoff
