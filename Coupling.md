@@ -12,4 +12,4 @@ As shown on the [model architecture](https://github.com/COSIMA/access-om3/wiki/A
 
 ## How to determine which fields are coupled
 
-The coupled fields and remapping methods used are recorded in the mediator log output file and can be found with `grep '^ mapping' archive/output000/log/med.log`; see [here](https://escomp.github.io/CMEPS/versions/master/html/esmflds.html) for how to decode this. See [the Configurations page](./Configurations.md#coupling) for details on how the coupling is determined.
+The coupled fields and remapping methods used are recorded in the mediator log output file and can be found with `grep '^ mapping' archive/output000/log/med.log`; see [here](https://escomp.github.io/CMEPS/versions/master/html/esmflds.html) for how to decode this. See [the Configurations page](https://github.com/COSIMA/access-om3/wiki/Configurations#coupling) for details on how the coupling is determined.
