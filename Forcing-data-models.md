@@ -6,6 +6,7 @@ Forcing is provided via [CDEPS](https://github.com/ESCOMP/CDEPS) data models [do
 - [DROF](https://escomp.github.io/CDEPS/versions/master/html/drof.html) for runoff
 
 ## Coupling
+
 - DATM and DROF are coupled to the other components via the mediator - see the [coupling architecture here](https://github.com/COSIMA/access-om3/wiki/Architecture).
 - The coupled fields and remapping methods used are recorded in the mediator log output file and can be found with `grep '^ mapping' archive/output000/log/med.log`; see [here](https://escomp.github.io/CMEPS/versions/master/html/esmflds.html) for how to decode this.
 - See [the Configurations page](https://github.com/COSIMA/access-om3/wiki/Configurations#coupling) for details on how the coupling is determined.
@@ -24,6 +25,8 @@ The exchange coefficients for momentum and scalars are determined iteratively, w
 
 ## Ocean surface stress
 
+[![](https://mermaid.ink/img/pako:eNptkDFrwzAQhf-KuNE4awcPXZIUOpgO7dQqhEOSY4HsC4pEJeL891wSW4USTe8-3jtO7wyKtIEGOke_qkcfxNdGjoIf_VRV-9G-VNXuASyD9ft6y0QodCo6DOYk3izZfcCY6iLznEi3FUZbDOT_hZDSEkLK9xBLSoXOsqwSq9WrmIpjoqc8L9zOfDluSk95nhLUMBg_oNVcw_nmkhB6MxgJDUttOowuSJDjha0YA33mUUETfDQ1eIqHHpoO3YmneNT8vY3Fg8eh0COO30R_MzfChbSP4u_9X65dmIJi?type=png)](https://mermaid.live/edit#pako:eNptkDFrwzAQhf-KuNE4awcPXZIUOpgO7dQqhEOSY4HsC4pEJeL891wSW4USTe8-3jtO7wyKtIEGOke_qkcfxNdGjoIf_VRV-9G-VNXuASyD9ft6y0QodCo6DOYk3izZfcCY6iLznEi3FUZbDOT_hZDSEkLK9xBLSoXOsqwSq9WrmIpjoqc8L9zOfDluSk95nhLUMBg_oNVcw_nmkhB6MxgJDUttOowuSJDjha0YA33mUUETfDQ1eIqHHpoO3YmneNT8vY3Fg8eh0COO30R_MzfChbSP4u_9X65dmIJi)
+
 Ocean surface stress is a combination of wind stress and ice-ocean stress.
 `Foxx_taux` and `Foxx_tauy` are the components of this combined surface stress [received by the MOM6 cap](https://github.com/ACCESS-NRI/MOM6/blob/776be843e904d85c7035ffa00233b962a03bfbb4/config_src/drivers/nuopc_cap/mom_cap_methods.F90#L149-L154), and are [calculated in the mediator](https://github.com/ESCOMP/CMEPS/blob/4b636c6f794ca02d854d15c620e26644751b449b/mediator/esmFldsExchange_cesm_mod.F90#L2242-L2274).
 `Foxx_taux` is a weighted sum of `Fioi_taux` (the ice-ocean stress) and `Faox_taux` (the atmosphere-ocean stress), weighted by the fraction of ice and open ocean in each cell. Similarly, `Foxx_tauy` is a weighted sum of `Fioi_tauy` and `Faox_tauy`. The prefix `Foxx` denotes an ocean (`o`) - mediator (`x`) flux calculated by the mediator (`x`). Similarly `Fioi` denotes an ice (`i`) - ocean flux calculated by the ice component, and `Faox` indicates an atmosphere (`a`) - ocean flux calculated by the mediator (see [here](https://escomp.github.io/CMEPS/versions/master/html/esmflds.html) for details on this notation).
@@ -34,13 +37,9 @@ Thus `Fioi_taux` is calculated in CICE6, whereas `Faox_taux` is calculated in th
 
 The ice-ocean stress components `Fioi_taux` and `Fioi_tauy` are calculated in CICE6.
 `Fioi_taux` and `Fioi_tauy` are [mapped from `tauxo` and `tauyo` in the CICE6 cap](https://github.com/ACCESS-NRI/CICE/blob/e68e05b7962fc926c8a35397bca464d6b1e06ab9/cicecore/drivers/nuopc/cmeps/ice_import_export.F90#L1253-L1261), which are in turn [calculated in the CICE6 cap from `strocnxT_iavg` and `strocnyT_iavg`](https://github.com/ACCESS-NRI/CICE/blob/e68e05b7962fc926c8a35397bca464d6b1e06ab9/cicecore/drivers/nuopc/cmeps/ice_import_export.F90#L1011-L1014), which are per-ice-area quantities at T points [calculated from per-cell-area stresses at U points `strocnxU` and `strocnyU`](https://github.com/ACCESS-NRI/CICE/blob/e68e05b7962fc926c8a35397bca464d6b1e06ab9/cicecore/cicedyn/general/ice_step_mod.F90#L977-L1007).
+`strocnxU` and `strocnyU` are calculated by [subtroutine `dyn_finish`](https://github.com/ACCESS-NRI/CICE/blob/e68e05b7962fc926c8a35397bca464d6b1e06ab9/cicecore/cicedyn/dynamics/ice_dyn_evp.F90#L1384-L1398) using [this code](https://github.com/ACCESS-NRI/CICE/blob/e68e05b7962fc926c8a35397bca464d6b1e06ab9/cicecore/cicedyn/dynamics/ice_dyn_shared.F90#L1291-L1316); see [equation (4) here](https://cice-consortium-cice.readthedocs.io/en/main/science_guide/sg_coupling.html#equation-tauw) and [equation (2) here](https://cice-consortium-cice.readthedocs.io/en/cice6.4.0/science_guide/sg_dynamics.html) for an explanation. We use a turning angle $\theta=0$ (`cosw = 1.0`, `sinw = 0.0`, the [defaults](https://cice-consortium-cice.readthedocs.io/en/main/cice_index.html)), which is appropriate for an ocean component with vertical resolution sufficient to resolve the surface Ekman layer. We don't use [spatiotemporally variable form drag](https://cice-consortium-icepack.readthedocs.io/en/main/science_guide/sg_boundary_forcing.html#variable-exchange-coefficients) (`formdrag = .false`, the [default](https://cice-consortium-cice.readthedocs.io/en/cice6.4.0/user_guide/ug_case_settings.html#forcing-nml)).
 
-**TODO: what namelist controls i-o drag?** The CICE6 forcing settings are in [namelist group `forcing_nml` in `cice_in`](https://github.com/search?q=repo%3AACCESS-NRI%2Faccess-om3-configs+path%3Adoc%2Fice_in+forcing_nml&type=code). Many are unspecified and therefore take the [default values](https://cice-consortium-cice.readthedocs.io/en/cice6.4.0/user_guide/ug_case_settings.html#forcing-nml).
-
-- 
-- Presumably this comes from `strocnx`?
-- see [equation (4) here](https://cice-consortium-cice.readthedocs.io/en/main/science_guide/sg_coupling.html#equation-tauw) and [equation (2) here](https://cice-consortium-cice.readthedocs.io/en/cice6.4.0/science_guide/sg_dynamics.html). We use a turning angle $\theta=0$ (`cosw = 1.0`, `sinw = 0.0`, the [defaults](https://cice-consortium-cice.readthedocs.io/en/main/cice_index.html)), which is appropriate for an ocean component with vertical resolution sufficient to resolve the surface Ekman layer. 
--  We don't use [spatiotemporally variable form drag](https://cice-consortium-icepack.readthedocs.io/en/main/science_guide/sg_boundary_forcing.html#variable-exchange-coefficients) (`formdrag = .false`, the [default](https://cice-consortium-cice.readthedocs.io/en/cice6.4.0/user_guide/ug_case_settings.html#forcing-nml)).
+**TODO: what namelist controls the ice-ocean stress calculation?**  
 
 ### Atmosphere-ocean stress
 The atmosphere-ocean stress components `Faox_taux` and `Faox_tauy` are [calculated in the mediator](https://github.com/ESCOMP/CMEPS/blob/bc29792d76c16911046dbbfcfc7f4c3ae89a6f00/cesm/flux_atmocn/shr_flux_mod.F90#L434-L438).
