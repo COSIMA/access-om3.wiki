@@ -29,9 +29,8 @@ The exchange coefficients for momentum and scalars are determined iteratively, w
 
 Ocean surface stress is a combination of wind stress and ice-ocean stress.
 `Foxx_taux` and `Foxx_tauy` are the components of this combined surface stress [received by the MOM6 cap](https://github.com/ACCESS-NRI/MOM6/blob/776be843e904d85c7035ffa00233b962a03bfbb4/config_src/drivers/nuopc_cap/mom_cap_methods.F90#L149-L154), and are [calculated in the mediator](https://github.com/ESCOMP/CMEPS/blob/4b636c6f794ca02d854d15c620e26644751b449b/mediator/esmFldsExchange_cesm_mod.F90#L2242-L2274).
-`Foxx_taux` is a weighted sum of `Fioi_taux` (the ice-ocean stress) and `Faox_taux` (the atmosphere-ocean stress), weighted by the fraction of ice and open ocean in each cell. Similarly, `Foxx_tauy` is a weighted sum of `Fioi_tauy` and `Faox_tauy`. The prefix `Foxx` denotes an ocean (`o`) - mediator (`x`) flux calculated by the mediator (`x`). Similarly `Fioi` denotes an ice (`i`) - ocean flux calculated by the ice component, and `Faox` indicates an atmosphere (`a`) - ocean flux calculated by the mediator (see [here](https://escomp.github.io/CMEPS/versions/master/html/esmflds.html) for details on this notation).
+`Foxx_taux` is a weighted sum of `Fioi_taux` (the ice-ocean stress) and `Faox_taux` (the atmosphere-ocean stress), weighted by the fraction of ice and open ocean in each cell. Similarly, `Foxx_tauy` is a weighted sum of `Fioi_tauy` and `Faox_tauy`. The prefix `Foxx` denotes an ocean (`o`) - mediator (`x`) flux (`F`) calculated by the mediator (`x`). Similarly `Fioi` denotes an ice (`i`) - ocean flux calculated by the ice component, and `Faox` indicates an atmosphere (`a`) - ocean flux calculated by the mediator (see [here](https://escomp.github.io/CMEPS/versions/master/html/esmflds.html) for details on this notation).
 Thus `Fioi_taux` is calculated in CICE6, whereas `Faox_taux` is calculated in the mediator (similarly for the y components).
-
 
 ### Ice-ocean stress
 
