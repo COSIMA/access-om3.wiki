@@ -37,7 +37,7 @@ Before running, commit your changes with an informative message, e.g. `git commi
 Running ACCESS-OM3 requires an updated `payu`, available from the `vk83` project - apply [here](https://my.nci.org.au/mancini/project/vk83) if you're not yet a member. You then need to do the following before you can run (only needs to be done once per log in, or you can put this in your `~/.bash_profile` to do it automatically each login):
 ```
 module use /g/data/vk83/modules
-module load payu/1.1.5
+module load payu
 ```
 
 Now you're ready to run:
